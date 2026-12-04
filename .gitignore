@@ -1,2 +1,4 @@
-# local preview of the generated CV (contains the plain email; not part of the site)
+node_modules
+dist
+*.local
 cv.preview.html
