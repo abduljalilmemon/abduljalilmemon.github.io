@@ -70,12 +70,13 @@ export const projects: Project[] = [
     number: '03',
     name: 'SwapCheck',
     category: 'Agent Evaluation',
-    status: 'Building',
-    summary: 'An evaluation harness that replays real scenarios and gives a clear SHIP or HOLD verdict when you swap the model behind an agent.',
-    tech: ['Python', 'LLM-as-judge', 'Scenario replay', 'Rule-based scoring'],
-    actions: [{ label: 'In progress', disabled: true }],
+    status: 'Shipped',
+    summary:
+      'Tells you, with statistics, whether a tool-using AI agent can safely move to a cheaper model: SHIP, HOLD or INCONCLUSIVE, decided by a paired bootstrap over realistic scenarios.',
+    tech: ['Python', 'LiteLLM', 'Typer', 'SQLite', 'pytest', 'GitHub Actions', 'LLM-as-judge'],
+    actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/SwapCheck', icon: 'github' }],
     panels: {
-      col1a: { image: 'swapcheck-1.webp', alt: 'SwapCheck screenshot', fallback: { kind: 'stat', value: 'SHIP / HOLD', caption: 'one verdict per model swap' } },
+      col1a: { image: 'swapcheck-1.webp', alt: 'SwapCheck screenshot', fallback: { kind: 'stat', value: 'SHIP / HOLD', caption: 'or INCONCLUSIVE, with the sample size still needed' } },
       col1b: { image: 'swapcheck-2.webp', alt: 'SwapCheck screenshot', fallback: { kind: 'stack' } },
       col2: {
         image: 'swapcheck-3.webp',
@@ -83,12 +84,70 @@ export const projects: Project[] = [
         fallback: {
           kind: 'terminal',
           lines: [
-            '$ swapcheck run --from gpt-4o --to claude',
-            'replaying 120 scenarios…',
-            'rules   118/120 pass',
-            'judge   0.94 agreement',
-            'latency  -18%',
-            'VERDICT: SHIP ✅',
+            '$ swapcheck run --baseline big --candidate cheap',
+            'replaying scenarios × 3 repeats…',
+            'checks  deterministic · policy · judge',
+            'judge   calibrated (Cohen’s kappa)',
+            'stats   paired bootstrap · 2,000 resamples',
+            'VERDICT: SHIP ✅  (exit 0)',
+          ],
+        },
+      },
+    },
+  },
+  {
+    number: '04',
+    name: 'Human-AI Group Decision',
+    category: 'Research Platform',
+    status: 'Shipped',
+    summary:
+      'A real-time experiment where humans and AI agents chat and vote together without knowing who is who. The server never leaks a participant’s type, and the AI is tuned to type and reply like a person.',
+    tech: ['FastAPI', 'WebSockets', 'React', 'PostgreSQL', 'Docker', 'Anthropic', 'Gemini'],
+    actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/human-ai-group-decision', icon: 'github' }],
+    panels: {
+      col1a: { image: 'group-decision-1.webp', alt: 'Human-AI Group Decision screenshot', fallback: { kind: 'stat', value: 'Blind', caption: 'no payload ever reveals human or AI' } },
+      col1b: { image: 'group-decision-2.webp', alt: 'Human-AI Group Decision screenshot', fallback: { kind: 'stack' } },
+      col2: {
+        image: 'group-decision-3.webp',
+        alt: 'Human-AI Group Decision screenshot',
+        fallback: {
+          kind: 'terminal',
+          lines: [
+            '$ docker compose up',
+            'session  seats shuffled · A B C',
+            'phase    waiting → chat round 1',
+            'player B typing… (human-like delay)',
+            'phase    vote → chat round 2 → vote',
+            '✓ decision maker: Player C',
+          ],
+        },
+      },
+    },
+  },
+  {
+    number: '05',
+    name: 'AgentMeter',
+    category: 'AI Cost Control',
+    status: 'Shipped',
+    summary:
+      'A budget circuit breaker for AI agents. An OpenAI-compatible proxy gives every agent run a budget and refuses a call before it reaches the model when the run would overspend or is stuck in a loop.',
+    tech: ['FastAPI', 'Redis', 'Prometheus', 'OpenAI-compatible', 'Webhooks', 'Python'],
+    actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/agentmeter', icon: 'github' }],
+    panels: {
+      col1a: { image: 'agentmeter-1.webp', alt: 'AgentMeter screenshot', fallback: { kind: 'stat', value: '429', caption: 'refused before the model is called, so it costs nothing' } },
+      col1b: { image: 'agentmeter-2.webp', alt: 'AgentMeter screenshot', fallback: { kind: 'stack' } },
+      col2: {
+        image: 'agentmeter-3.webp',
+        alt: 'AgentMeter screenshot',
+        fallback: {
+          kind: 'terminal',
+          lines: [
+            'POST /v1/chat/completions  run=nightly-42',
+            '→ hold   worst-case cost on budget',
+            '→ model  answer · charge real tokens',
+            'alert   budget 90% used → slack',
+            'POST /v1/chat/completions  run=nightly-42',
+            '✗ 429 loop detected · model not called',
           ],
         },
       },
