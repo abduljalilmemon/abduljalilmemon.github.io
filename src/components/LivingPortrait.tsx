@@ -379,7 +379,7 @@ function startEngine(): (() => void) | null {
     let want: string | null = 'rest';
     const pull = brush ? Math.hypot(brush.px, brush.py) : 0;
     if (act) want = null;
-    else if (pressed) want = pull > .24 ? 'scared' : pull > .1 ? 'ouch' : pull > .02 || zoneAt(downU, downV) !== 'hair' ? 'shock' : 'rest';
+    else if (pressed) want = pull > .18 ? 'scared' : pull > .1 ? 'ouch' : pull > .02 || zoneAt(downU, downV) !== 'hair' ? 'shock' : 'rest';
     else if (moodFace && now < moodUntil) want = moodFace;
     else if (shake > .55) want = shake > .92 ? 'sick' : 'wind';
     else if (zone && now - zoneSince > 80 && ZONES.hover[zone]) want = ZONES.hover[zone];
