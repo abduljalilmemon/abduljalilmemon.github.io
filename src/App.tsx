@@ -7,6 +7,8 @@ import ExperienceSection from './sections/ExperienceSection';
 import ProjectsSection from './sections/ProjectsSection';
 import RecognitionSection from './sections/RecognitionSection';
 import ContactSection from './sections/ContactSection';
+import Terminal from './components/Terminal';
+import Extras from './components/Extras';
 
 export default function App() {
   return (
@@ -23,6 +25,8 @@ export default function App() {
       <ProjectsSection />
       <RecognitionSection />
       <ContactSection />
+      <Terminal />
+      <Extras />
     </main>
   );
 }

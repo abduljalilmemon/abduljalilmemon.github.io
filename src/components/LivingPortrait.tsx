@@ -338,6 +338,14 @@ function startEngine(): (() => void) | null {
     const b = btnOf(e.target);
     if (b && btnOf(e.relatedTarget) !== b) { moodFace = 'grin'; moodUntil = performance.now() + 700; }
   });
+  // other parts of the site can ask for a face: dispatch 'jalil:mood' with { face, ms }
+  on(window, 'jalil:mood', (e: CustomEvent<{ face: string; ms?: number }>) => {
+    const n = performance.now();
+    if (!e.detail?.face || !(e.detail.face in IDS)) return;
+    moodFace = e.detail.face; moodUntil = n + (e.detail.ms ?? 1500); wake(n);
+    poke(.5, .5, 0, .6, .25);
+  });
+  let scaredSeen = false;
   let lastScroll = scrollY, scrollUntil = 0;
   on(window, 'scroll', () => { const n = performance.now(); if (Math.abs(scrollY - lastScroll) > 2) { scrollUntil = n + 500; lastScroll = scrollY; } wake(n); }, {passive: true});
 
@@ -384,6 +392,7 @@ function startEngine(): (() => void) | null {
     else if (shake > .55) want = shake > .92 ? 'sick' : 'wind';
     else if (zone && now - zoneSince > 80 && ZONES.hover[zone]) want = ZONES.hover[zone];
     if (want) setFace(want, want === 'rest' ? 110 : 90, now);
+    if (want === 'scared' && !scaredSeen) { scaredSeen = true; window.dispatchEvent(new CustomEvent('jalil:flag', { detail: { id: 'scared' } })); }
 
     // eyes: only over the resting face, and they go shut when he is left alone
     const neutral = logical === 'rest';

@@ -2,7 +2,7 @@ import { FileText } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import { lightHeading } from './SkillsSection';
 
-const roles = [
+export const roles = [
   {
     dates: 'Nov 2024 – Apr 2026',
     title: 'Python Developer',

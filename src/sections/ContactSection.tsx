@@ -1,7 +1,9 @@
-import { Check, Copy, FileText, Github, Linkedin } from 'lucide-react';
+import { Check, Copy, Download, Github, Linkedin, TerminalSquare } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import FadeIn from '../components/FadeIn';
 import ContactButton from '../components/ContactButton';
+import { flags } from '../data/incidents';
+import { useFlags } from '../lib/flags';
 
 // The address is assembled at runtime so it never appears as one string in the HTML.
 const parts = ['abduljaleelmemon3', '@', 'gmail.com'];
@@ -12,13 +14,13 @@ const ghost =
 const socials = [
   { label: 'GitHub', href: 'https://github.com/abduljalilmemon', icon: Github },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abdul-jalil-memon', icon: Linkedin },
-  { label: 'CV (PDF)', href: '/cv.pdf', icon: FileText },
 ];
 
 export default function ContactSection() {
   const [email, setEmail] = useState('');
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
+  const found = useFlags();
 
   useEffect(() => {
     setEmail(parts.join(''));
@@ -71,17 +73,37 @@ export default function ContactSection() {
         </span>
       </FadeIn>
 
-      <FadeIn delay={0.3} y={20} className="mt-8 flex gap-4">
+      <FadeIn delay={0.3} y={20} className="mt-8 flex items-center gap-4">
         {socials.map(s => (
           <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={ghost} aria-label={s.label} title={s.label}>
             <s.icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
           </a>
         ))}
+        <a
+          href="/cv.pdf"
+          download="Abdul-Jalil-Memon-CV.pdf"
+          className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-[#D7E2EA] px-5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 sm:h-14 sm:px-6 sm:text-sm"
+        >
+          <Download className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+          Download CV
+        </a>
       </FadeIn>
 
-      <p className="mt-24 text-xs uppercase tracking-widest text-[#D7E2EA]/40">
-        © {new Date().getFullYear()} Abdul Jalil Memon · Built with React and Claude Code
-      </p>
+      <div className="mt-24 flex flex-col items-center gap-3 text-xs uppercase tracking-widest text-[#D7E2EA]/40">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent('jalil:term-open'))}
+          className="inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/20 px-3 py-1.5 font-mono normal-case tracking-normal text-[#D7E2EA]/60 transition-colors hover:border-[#D7E2EA]/50 hover:text-[#D7E2EA]"
+          title="Open the terminal (Ctrl/⌘ K or `)"
+        >
+          <TerminalSquare className="h-3.5 w-3.5" aria-hidden="true" />
+          open terminal
+          <span className={found.length === flags.length ? 'text-[#4ADE80]' : ''} aria-label={`${found.length} of ${flags.length} hidden flags found`}>
+            ⚑ {found.length}/{flags.length}
+          </span>
+        </button>
+        <p>© {new Date().getFullYear()} Abdul Jalil Memon · Built with React and Claude Code</p>
+      </div>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import ContactButton from '../components/ContactButton';
 import LivingPortrait from '../components/LivingPortrait';
@@ -54,7 +55,15 @@ export default function HeroSection() {
             a software engineer building backend systems that scale and llm evals that don't lie
           </p>
         </FadeIn>
-        <FadeIn delay={0.5} y={20}>
+        <FadeIn delay={0.5} y={20} className="flex flex-col items-end gap-3">
+          <a
+            href="/cv.pdf"
+            download="Abdul-Jalil-Memon-CV.pdf"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#D7E2EA]/60 px-4 py-2 text-[10px] font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 sm:px-5 sm:text-xs md:text-sm"
+          >
+            <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+            Download CV
+          </a>
           <ContactButton href="#contact" />
         </FadeIn>
       </div>
