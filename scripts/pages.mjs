@@ -1,0 +1,79 @@
+// Runs after `vite build`. GitHub Pages serves static files, so every page needs its own
+// index.html for link previews and search engines (they don't run JavaScript). This writes one per
+// page and language from dist/index.html, with its own title, description, canonical URL,
+// language alternates and preview image, and generates dist/sitemap.xml.
+// The pages are listed in src/data/pages.json; the app reads the same file.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const { site, pages } = JSON.parse(readFileSync(join(root, 'src/data/pages.json'), 'utf8'));
+const template = readFileSync(join(dist, 'index.html'), 'utf8');
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const url = (lang, path) => site + (lang === 'de' ? '/de' : '') + path;
+const image = { en: `${site}/og.png`, de: `${site}/og-de.png` };
+const locale = { en: 'en_US', de: 'de_DE' };
+
+// replace one attribute value in the single tag that matches `find`; fail loudly if it's missing
+function set(html, find, attr, value) {
+  const re = new RegExp(`(<[^>]*${find}[^>]*\\s${attr}=")[^"]*(")`);
+  if (!re.test(html)) throw new Error(`pages.mjs: no tag matching ${find} in dist/index.html`);
+  return html.replace(re, `$1${esc(value)}$2`);
+}
+
+function render(page, lang) {
+  const other = lang === 'en' ? 'de' : 'en';
+  let h = template;
+  h = h.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`);
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(page.title[lang])}</title>`);
+  h = set(h, 'name="description"', 'content', page.description[lang]);
+  h = set(h, 'rel="canonical"', 'href', url(lang, page.path));
+  h = set(h, 'hreflang="en"', 'href', url('en', page.path));
+  h = set(h, 'hreflang="de"', 'href', url('de', page.path));
+  h = set(h, 'hreflang="x-default"', 'href', url('en', page.path));
+  h = set(h, 'property="og:url"', 'content', url(lang, page.path));
+  h = set(h, 'property="og:title"', 'content', page.title[lang]);
+  h = set(h, 'property="og:description"', 'content', page.description[lang]);
+  h = set(h, 'property="og:image"', 'content', image[lang]);
+  h = set(h, 'property="og:locale"', 'content', locale[lang]);
+  h = set(h, 'property="og:locale:alternate"', 'content', locale[other]);
+  h = set(h, 'name="twitter:title"', 'content', page.title[lang]);
+  h = set(h, 'name="twitter:description"', 'content', page.description[lang]);
+  h = set(h, 'name="twitter:image"', 'content', image[lang]);
+  if (page.path !== '/') h = h.replace(/<meta property="og:type" content="website" \/>/, '<meta property="og:type" content="article" />');
+  return h;
+}
+
+const written = [];
+for (const page of pages) {
+  for (const lang of ['en', 'de']) {
+    const file = join(dist, lang === 'de' ? 'de' : '', page.path, 'index.html');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, render(page, lang));
+    written.push(file.slice(dist.length + 1).replace(/\\/g, '/'));
+  }
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pages
+  .flatMap(p =>
+    ['en', 'de'].map(
+      lang => `  <url>
+    <loc>${url(lang, p.path)}</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="${url('en', p.path)}"/>
+    <xhtml:link rel="alternate" hreflang="de" href="${url('de', p.path)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', p.path)}"/>
+  </url>`,
+    ),
+  )
+  .join('\n')}
+</urlset>
+`;
+writeFileSync(join(dist, 'sitemap.xml'), sitemap);
+console.log(`pages.mjs: ${written.join(', ')}, sitemap.xml`);

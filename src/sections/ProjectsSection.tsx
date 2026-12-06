@@ -1,10 +1,10 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+import { BookOpen, ExternalLink, Github } from 'lucide-react';
 import { useRef, useState, type CSSProperties } from 'react';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
-import { actionDe, projects, projectsDe, statusDe, type Panel as PanelData, type Project } from '../data/projects';
-import { useLang, useT } from '../i18n';
+import { actionDe, caseStudySlug, projects, projectsDe, statusDe, type Panel as PanelData, type Project } from '../data/projects';
+import { useHref, useLang, useT } from '../i18n';
 
 const panelShape = 'rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden';
 const fallbackStyle: CSSProperties = {
@@ -91,6 +91,8 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
   const targetScale = 1 - (total - 1 - index) * 0.03;
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
   const { lang } = useLang();
+  const href = useHref();
+  const study = caseStudySlug[p.name];
   const de = lang === 'de' ? projectsDe[p.name] : undefined;
   // swap in the German alt text and stat caption, keep everything else
   const panel = (k: 'col1a' | 'col1b' | 'col2'): PanelData => {
@@ -124,6 +126,9 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3 md:pt-2">
+            {study ? (
+              <LiveProjectButton label={de ? 'Fallstudie' : 'Case study'} href={href(`/work/${study}/`)} icon={BookOpen} newTab={false} />
+            ) : null}
             {p.actions.map(a => (
               <LiveProjectButton
                 key={a.label}

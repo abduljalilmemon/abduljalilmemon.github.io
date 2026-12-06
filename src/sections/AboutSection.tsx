@@ -49,6 +49,14 @@ const TEXT = {
   de: 'Seit mehr als fünf Jahren baue ich im Backend Python-Systeme, die auch unter Last schnell bleiben: von Such- und Messaging-Pipelines in der Cybersicherheit bis zur LLM-Evaluation bei Turing. Jetzt mache ich meinen Master in KI in Cottbus und entwickle Werkzeuge, die KI-Agenten testen, bevor sie live gehen. Lassen Sie uns gemeinsam etwas Zuverlässiges bauen!',
 };
 
+// Availability, for recruiters skimming the page. Update `start` when it changes.
+const availability = [
+  { label: { en: 'Open to', de: 'Offen für' }, value: { en: 'Werkstudent · internship · full-time', de: 'Werkstudent · Praktikum · Vollzeit' } },
+  { label: { en: 'Start', de: 'Start' }, value: { en: 'Available now', de: 'Ab sofort' } },
+  { label: { en: 'Where', de: 'Ort' }, value: { en: 'Cottbus · Berlin · remote · anywhere in Germany', de: 'Cottbus · Berlin · remote · überall in Deutschland' } },
+  { label: { en: 'Work permit', de: 'Arbeitserlaubnis' }, value: { en: 'Student residence permit, Werkstudent hours allowed', de: 'Aufenthaltserlaubnis zum Studium, Werkstudententätigkeit erlaubt' } },
+];
+
 const chips = { en: ['5+ years', 'M.Sc. AI · BTU', 'Cottbus, DE'], de: ['5+ Jahre', 'M.Sc. KI · BTU', 'Cottbus, DE'] };
 
 export default function AboutSection() {
@@ -83,6 +91,25 @@ export default function AboutSection() {
                 </FadeIn>
               ))}
             </ul>
+            <FadeIn y={20} className="w-full max-w-[640px]">
+              <div className="rounded-[28px] border border-[#D7E2EA]/20 p-6 sm:p-8" style={{ background: 'linear-gradient(145deg, #1D1822 0%, #111014 100%)' }}>
+                <h3 className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] sm:text-sm">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-75 motion-reduce:animate-none" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22C55E]" />
+                  </span>
+                  {t({ en: 'Availability', de: 'Verfügbarkeit' })}
+                </h3>
+                <dl className="mt-5 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-[auto_1fr]">
+                  {availability.map(a => (
+                    <div key={a.label.en} className="contents">
+                      <dt className="text-xs uppercase tracking-widest text-[#D7E2EA]/55 sm:pt-0.5">{t(a.label)}</dt>
+                      <dd className="-mt-3 text-base text-[#D7E2EA] sm:mt-0">{t(a.value)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </FadeIn>
           </div>
         </div>
         <FadeIn y={20} className="flex flex-wrap items-center justify-center gap-4">

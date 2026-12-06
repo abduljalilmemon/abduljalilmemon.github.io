@@ -13,7 +13,7 @@ const links = [
 
 const copy = {
   heading: { en: 'Hi, i’m jay', de: 'Hi, ich bin Jay' },
-  available: { en: 'Available for opportunities', de: 'Offen für neue Stellen' },
+  available: { en: 'Available now', de: 'Ab sofort verfügbar' },
   tagline: {
     en: "a software engineer building backend systems that scale and llm evals that don't lie",
     de: 'Software Engineer für Backend-Systeme, die skalieren, und LLM-Evals, die nicht lügen',

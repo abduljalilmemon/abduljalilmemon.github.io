@@ -1,15 +1,23 @@
 // English / German. Text lives next to the component that shows it as { en, de } pairs;
-// useT() picks the current one. The language comes from ?lang=de|en, then the visitor's
-// last choice, then the browser language, and defaults to English.
+// useT() picks the current one. German pages live under /de/ (built by scripts/pages.mjs).
+// The language comes from a /de/ path, then ?lang=de|en, then the visitor's last choice,
+// then the browser language, and defaults to English. The address bar follows the language.
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import pages from './data/pages.json';
 
 export type Lang = 'en' | 'de';
 export type L<T = string> = { en: T; de: T };
 
 const KEY = 'jay.lang';
 
+// '/de/work/x/' -> '/work/x/'
+export const stripLang = (path: string) => path.replace(/^\/de(?=\/|$)/, '') || '/';
+// '/work/x/' -> '/de/work/x/' for German
+export const langPath = (lang: Lang, path: string) => (lang === 'de' ? '/de' + path : path);
+
 function initialLang(): Lang {
   try {
+    if (/^\/de(\/|$)/.test(location.pathname)) return 'de';
     const q = new URLSearchParams(location.search).get('lang');
     if (q === 'de' || q === 'en') return q;
     const saved = localStorage.getItem(KEY);
@@ -34,11 +42,26 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
+    const path = stripLang(location.pathname);
+    // keep the address on the page for this language (the static file exists for both)
+    const params = new URLSearchParams(location.search);
+    params.delete('lang');
+    const query = params.toString();
+    const url = langPath(lang, path) + (query ? '?' + query : '') + location.hash;
+    if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
+    const page = pages.pages.find(p => p.path === path || p.path === path + '/');
+    if (page) document.title = page.title[lang];
   }, [lang]);
   return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
 }
 
 export const useLang = () => useContext(Ctx);
+
+// internal links that stay in the current language
+export function useHref() {
+  const { lang } = useLang();
+  return (path: string) => langPath(lang, path);
+}
 
 export function useT() {
   const { lang } = useLang();

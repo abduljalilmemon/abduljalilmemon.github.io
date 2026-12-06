@@ -159,6 +159,14 @@ export const projects: Project[] = [
   },
 ];
 
+// Project cards with a case-study page at /work/<slug>/ (content in caseStudies.ts, kept out of
+// this file so the home page doesn't load it). Add a pages.json entry for each new one too.
+export const caseStudySlug: Record<string, string> = {
+  'Real-Time AI Voice Agent': 'voice-agent',
+  FireChronos: 'firechronos',
+  SwapCheck: 'swapcheck',
+};
+
 // German text for the cards. Names, tech chips and code panels stay as they are.
 type PanelKey = 'col1a' | 'col1b' | 'col2';
 export type ProjectDe = { category: string; summary: string; panels: Partial<Record<PanelKey, { alt: string; value?: string; caption?: string }>> };

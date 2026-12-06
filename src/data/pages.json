@@ -1,0 +1,49 @@
+{
+  "site": "https://abduljalilmemon.github.io",
+  "pages": [
+    {
+      "path": "/",
+      "title": {
+        "en": "Abdul Jalil Memon -- Software Engineer · Python & AI Systems",
+        "de": "Abdul Jalil Memon -- Software Engineer · Python & KI-Systeme"
+      },
+      "description": {
+        "en": "Software engineer in Cottbus building scalable Python backends, distributed data pipelines and LLM evaluation systems. M.Sc. AI student at BTU. Open to Werkstudent, internship and full-time roles.",
+        "de": "Software Engineer in Cottbus: skalierbare Python-Backends, verteilte Datenpipelines und Systeme zur LLM-Evaluation. M.Sc.-Student in KI an der BTU. Offen für Werkstudenten-, Praktikums- und Vollzeitstellen."
+      }
+    },
+    {
+      "path": "/work/swapcheck/",
+      "title": {
+        "en": "SwapCheck case study -- Abdul Jalil Memon",
+        "de": "Fallstudie SwapCheck -- Abdul Jalil Memon"
+      },
+      "description": {
+        "en": "How I built SwapCheck, a harness that decides with a paired bootstrap whether an AI agent can safely move to a cheaper model, and what its first real test on two Gemini models found.",
+        "de": "Wie ich SwapCheck gebaut habe: ein Werkzeug, das per gepaartem Bootstrap entscheidet, ob ein KI-Agent sicher auf ein günstigeres Modell wechseln kann, und was der erste echte Test mit zwei Gemini-Modellen ergab."
+      }
+    },
+    {
+      "path": "/work/firechronos/",
+      "title": {
+        "en": "FireChronos case study -- Abdul Jalil Memon",
+        "de": "Fallstudie FireChronos -- Abdul Jalil Memon"
+      },
+      "description": {
+        "en": "NASA Space Apps 2026, 2nd place: how our team harmonised 25 years of NASA MODIS and VIIRS fire data for Europe across a sensor change, and built an explorer around it.",
+        "de": "NASA Space Apps 2026, 2. Platz: wie unser Team 25 Jahre NASA-Branddaten aus MODIS und VIIRS für Europa über einen Sensorwechsel hinweg vergleichbar gemacht und einen Explorer dafür gebaut hat."
+      }
+    },
+    {
+      "path": "/work/voice-agent/",
+      "title": {
+        "en": "Real-time voice agent case study -- Abdul Jalil Memon",
+        "de": "Fallstudie Echtzeit-Sprachagent -- Abdul Jalil Memon"
+      },
+      "description": {
+        "en": "A LangGraph voice agent that answers questions and books appointments: architecture, evals, and how streaming cut the wait for a spoken reply from 5.2 s to 2.5 s.",
+        "de": "Ein LangGraph-Sprachagent, der Fragen beantwortet und Termine bucht: Architektur, Evals und wie Streaming die Wartezeit auf die gesprochene Antwort von 5,2 s auf 2,5 s gesenkt hat."
+      }
+    }
+  ]
+}
