@@ -78,11 +78,12 @@ export const projects: Project[] = [
     tech: ['Python', 'LiteLLM', 'Typer', 'SQLite', 'pytest', 'GitHub Actions', 'LLM-as-judge'],
     actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/SwapCheck', icon: 'github' }],
     panels: {
-      col1a: { image: 'swapcheck-1.webp', alt: 'SwapCheck screenshot', fallback: { kind: 'stat', value: 'SHIP / HOLD', caption: 'or INCONCLUSIVE, with the sample size still needed' } },
-      col1b: { image: 'swapcheck-2.webp', alt: 'SwapCheck screenshot', fallback: { kind: 'stack' } },
+      col1a: { image: 'swapcheck-1.webp', alt: 'SwapCheck demo run: verdict SHIP when both sides use the same model', fallback: { kind: 'stat', value: 'SHIP / HOLD', caption: 'or INCONCLUSIVE, with the sample size still needed' } },
+      col1b: { image: 'swapcheck-2.webp', alt: 'SwapCheck report: refund edge cases fail for the cheaper model, verdict HOLD', fallback: { kind: 'stack' } },
       col2: {
         image: 'swapcheck-3.webp',
-        alt: 'SwapCheck screenshot',
+        alt: 'SwapCheck demo run in the terminal: an unsafe model gets HOLD with 129 critical policy violations',
+        position: 'left center',
         fallback: {
           kind: 'terminal',
           lines: [
@@ -188,9 +189,9 @@ export const projectsDe: Record<string, ProjectDe> = {
     category: 'Agenten-Evaluation',
     summary: 'Zeigt statistisch belegt, ob ein KI-Agent mit Werkzeugen sicher auf ein günstigeres Modell wechseln kann: SHIP, HOLD oder INCONCLUSIVE, entschieden per gepaartem Bootstrap über realistische Szenarien.',
     panels: {
-      col1a: { alt: 'SwapCheck-Screenshot', caption: 'oder INCONCLUSIVE, mit der noch nötigen Stichprobengröße' },
-      col1b: { alt: 'SwapCheck-Screenshot' },
-      col2: { alt: 'SwapCheck-Screenshot' },
+      col1a: { alt: 'SwapCheck-Demolauf: Urteil SHIP, wenn beide Seiten dasselbe Modell nutzen', caption: 'oder INCONCLUSIVE, mit der noch nötigen Stichprobengröße' },
+      col1b: { alt: 'SwapCheck-Bericht: Erstattungs-Grenzfälle scheitern beim günstigeren Modell, Urteil HOLD' },
+      col2: { alt: 'SwapCheck-Demolauf im Terminal: ein unsicheres Modell erhält HOLD mit 129 kritischen Regelverstößen' },
     },
   },
   'Human-AI Group Decision': {
