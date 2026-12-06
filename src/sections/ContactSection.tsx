@@ -4,6 +4,7 @@ import FadeIn from '../components/FadeIn';
 import ContactButton from '../components/ContactButton';
 import { flags } from '../data/incidents';
 import { useFlags } from '../lib/flags';
+import { LangToggle, useT } from '../i18n';
 
 // The address is assembled at runtime so it never appears as one string in the HTML.
 const parts = ['abduljaleelmemon3', '@', 'gmail.com'];
@@ -21,6 +22,7 @@ export default function ContactSection() {
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
   const found = useFlags();
+  const t = useT();
 
   useEffect(() => {
     setEmail(parts.join(''));
@@ -48,28 +50,31 @@ export default function ContactSection() {
     <section id="contact" className="flex min-h-[80vh] flex-col items-center justify-center px-5 py-24 text-center">
       <FadeIn y={40}>
         <h2 className="hero-heading font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(3rem, 14vw, 200px)' }}>
-          Let's talk
+          {t({ en: "Let's talk", de: 'Kontakt' })}
         </h2>
       </FadeIn>
       <FadeIn delay={0.1} y={20}>
         <p className="mt-6 max-w-xl font-light text-[#D7E2EA] sm:text-lg">
-          Open to working student, internship and full-time roles in Berlin, Cottbus, Dresden or remote.
+          {t({
+            en: 'Open to working student, internship and full-time roles in Berlin, Cottbus, Dresden or remote.',
+            de: 'Offen für Werkstudenten-, Praktikums- und Vollzeitstellen in Berlin, Cottbus, Dresden oder remote.',
+          })}
         </p>
       </FadeIn>
 
       <FadeIn delay={0.2} y={20} className="mt-10 flex items-center gap-3">
-        <ContactButton label="Email me" href={email ? `mailto:${email}` : '#contact'} />
+        <ContactButton label={t({ en: 'Email me', de: 'E-Mail schreiben' })} href={email ? `mailto:${email}` : '#contact'} />
         <button
           type="button"
           onClick={copy}
           className="relative inline-flex h-11 items-center justify-center gap-2 rounded-full border-2 border-[#D7E2EA]/60 px-4 text-xs uppercase tracking-widest text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10"
-          aria-label={copied ? 'Email address copied' : 'Copy email address'}
+          aria-label={copied ? t({ en: 'Email address copied', de: 'E-Mail-Adresse kopiert' }) : t({ en: 'Copy email address', de: 'E-Mail-Adresse kopieren' })}
         >
           {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-          {copied ? <span>Copied</span> : null}
+          {copied ? <span>{t({ en: 'Copied', de: 'Kopiert' })}</span> : null}
         </button>
         <span className="sr-only" aria-live="polite">
-          {copied ? 'Copied' : ''}
+          {copied ? t({ en: 'Copied', de: 'Kopiert' }) : ''}
         </span>
       </FadeIn>
 
@@ -85,7 +90,7 @@ export default function ContactSection() {
           className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-[#D7E2EA] px-5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 sm:h-14 sm:px-6 sm:text-sm"
         >
           <Download className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-          Download CV
+          {t({ en: 'Download CV', de: 'Lebenslauf' })}
         </a>
       </FadeIn>
 
@@ -97,12 +102,15 @@ export default function ContactSection() {
           title="Open the terminal (Ctrl/⌘ K or `)"
         >
           <TerminalSquare className="h-3.5 w-3.5" aria-hidden="true" />
-          open terminal
-          <span className={found.length === flags.length ? 'text-[#4ADE80]' : ''} aria-label={`${found.length} of ${flags.length} hidden flags found`}>
+          {t({ en: 'open terminal', de: 'Terminal öffnen' })}
+          <span className={found.length === flags.length ? 'text-[#4ADE80]' : ''} aria-label={t({ en: `${found.length} of ${flags.length} hidden flags found`, de: `${found.length} von ${flags.length} versteckten Flags gefunden` })}>
             ⚑ {found.length}/{flags.length}
           </span>
         </button>
-        <p>© {new Date().getFullYear()} Abdul Jalil Memon · Built with React and Claude Code</p>
+        <LangToggle />
+        <p>
+          © {new Date().getFullYear()} Abdul Jalil Memon · {t({ en: 'Built with React and Claude Code', de: 'Gebaut mit React und Claude Code' })}
+        </p>
       </div>
     </section>
   );

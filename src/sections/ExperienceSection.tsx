@@ -1,8 +1,11 @@
 import { FileText } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import { lightHeading } from './SkillsSection';
+import { useLang, useT, type L } from '../i18n';
 
-export const roles = [
+type Role = { dates: string; title: string; company: string; bullets: string[] };
+
+const rolesEn: Role[] = [
   {
     dates: 'Nov 2024 – Apr 2026',
     title: 'Python Developer',
@@ -36,18 +39,58 @@ export const roles = [
   },
 ];
 
+const rolesDe: Role[] = [
+  {
+    dates: 'Nov. 2024 – Apr. 2026',
+    title: 'Python Developer',
+    company: 'Turing · Remote',
+    bullets: [
+      'Baute LLM-Benchmarking-Pipelines und schrieb adversariale Prompts und Grenzfälle, die Schwächen in Frontier-Modellen aufdeckten.',
+      'Bewertete und rankte Modellantworten und arbeitete an SFT- und RLHF-Datenqualität sowie Reward Modelling.',
+    ],
+  },
+  {
+    dates: 'Aug. 2024 – Dez. 2024',
+    title: 'Senior Software Engineer',
+    company: 'TechnoGenics · Remote',
+    bullets: [
+      'Führte ein Team von sechs Entwicklern durch PR-Reviews und Auslieferung.',
+      'Entwarf eine ANTLR-Abfrageschnittstelle, die die Abfragegenauigkeit um 35 % verbesserte.',
+      'Steigerte das Kafka-Batch-Handling von 5.000 auf 50.000 IOCs pro Nachricht (10×).',
+      'Leitete die UI-Arbeit mit Angular und TypeScript an Cybersecurity-Suche und Abonnements.',
+    ],
+  },
+  {
+    dates: 'Sep. 2021 – Jul. 2024',
+    title: 'Software Engineer',
+    company: 'TechnoGenics · Lahore',
+    bullets: [
+      'Baute einen Abo-Service mit FastAPI, ElasticSearch und RabbitMQ und machte die Suche durch strukturierte Indizierung 50× schneller.',
+      'Baute einen Job-Service mit Flask und RabbitMQ auf GCP, der über 1.000 Aufgaben pro Tag verarbeitet.',
+      'Baute ein Reporting auf MongoDB mit Redis-Caching, das die Analysezeit um 50 % senkte.',
+      'Streamte Daten von über 20 Webcrawlern in Echtzeit über Kafka nach Neo4j.',
+    ],
+  },
+];
+
+const rolesByLang: L<Role[]> = { en: rolesEn, de: rolesDe };
+// the terminal is English-only
+export const roles = rolesEn;
+
 export default function ExperienceSection() {
+  const t = useT();
+  const { lang } = useLang();
   return (
     <section id="experience" className="px-5 pt-0 pb-24 sm:px-8 sm:pb-28 md:px-10 md:pb-36">
       <FadeIn y={40}>
         <h2 className={lightHeading} style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}>
-          Experience
+          {t({ en: 'Experience', de: 'Erfahrung' })}
         </h2>
       </FadeIn>
 
       <ol className="relative mx-auto max-w-5xl text-[#0C0C0C]">
         <span aria-hidden="true" className="absolute bottom-2 left-[6px] top-2 w-[2px] bg-[#0C0C0C]/15" />
-        {roles.map((r, i) => (
+        {rolesByLang[lang].map((r, i) => (
           <FadeIn as="li" key={r.dates} delay={i * 0.12} className="relative pb-14 pl-10 last:pb-0 sm:pl-14 md:pb-20">
             <span aria-hidden="true" className="grad-bg absolute left-0 top-1 h-[14px] w-[14px] rounded-full" />
             <p className="text-xs uppercase tracking-widest opacity-50 sm:text-sm">{r.dates}</p>
@@ -77,7 +120,7 @@ export default function ExperienceSection() {
           className="inline-flex items-center gap-2 rounded-full bg-[#0C0C0C] px-8 py-3 text-sm uppercase tracking-widest text-white transition-opacity hover:opacity-80"
         >
           <FileText className="h-4 w-4" aria-hidden="true" />
-          Full CV (PDF)
+          {t({ en: 'Full CV (PDF)', de: 'Vollständiger Lebenslauf (PDF)' })}
         </a>
       </div>
     </section>

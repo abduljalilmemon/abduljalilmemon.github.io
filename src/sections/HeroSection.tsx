@@ -2,36 +2,55 @@ import { Download } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import ContactButton from '../components/ContactButton';
 import LivingPortrait from '../components/LivingPortrait';
+import { LangToggle, useLang, useT } from '../i18n';
 
 const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: { en: 'About', de: 'Über mich' }, href: '#about' },
+  { label: { en: 'Experience', de: 'Erfahrung' }, href: '#experience' },
+  { label: { en: 'Projects', de: 'Projekte' }, href: '#projects' },
+  { label: { en: 'Contact', de: 'Kontakt' }, href: '#contact' },
 ];
 
+const copy = {
+  heading: { en: 'Hi, i’m jay', de: 'Hi, ich bin Jay' },
+  available: { en: 'Available for opportunities', de: 'Offen für neue Stellen' },
+  tagline: {
+    en: "a software engineer building backend systems that scale and llm evals that don't lie",
+    de: 'Software Engineer für Backend-Systeme, die skalieren, und LLM-Evals, die nicht lügen',
+  },
+  cv: { en: 'Download CV', de: 'Lebenslauf' },
+  contact: { en: 'Contact Me', de: 'Kontakt' },
+};
+
 export default function HeroSection() {
+  const t = useT();
+  const { lang } = useLang();
+  // the German heading is four letters longer, so it gets a smaller size to stay on one line
+  const size = lang === 'de' ? 'text-[13vw] sm:text-[13.5vw] md:text-[14vw] lg:text-[14vw]' : 'text-[17vw] sm:text-[18vw] md:text-[19vw] lg:text-[20vw]';
   return (
     <section id="top" className="relative flex h-screen flex-col" style={{ overflowX: 'clip' }}>
-      <FadeIn as="nav" delay={0} y={-20} className="relative z-20 px-6 pt-6 md:px-10 md:pt-8">
-        <ul className="flex justify-between">
+      <FadeIn as="nav" delay={0} y={-20} className="relative z-20 px-4 pt-6 sm:px-6 md:px-10 md:pt-8">
+        <ul className="flex items-center justify-between gap-2">
           {links.map(l => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="font-medium uppercase tracking-wider text-[#D7E2EA] text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
+                className="whitespace-nowrap font-medium uppercase tracking-wide text-[#D7E2EA] text-[11px] sm:text-sm sm:tracking-wider md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
               >
-                {l.label}
+                {t(l.label)}
               </a>
             </li>
           ))}
+          <li>
+            <LangToggle />
+          </li>
         </ul>
       </FadeIn>
 
       <div className="overflow-hidden">
         <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading mt-6 w-full whitespace-nowrap text-center font-black uppercase leading-none tracking-tight text-[17vw] sm:mt-4 sm:text-[18vw] md:-mt-5 md:text-[19vw] lg:text-[20vw]">
-            Hi, i’m jay
+          <h1 className={`hero-heading mt-6 w-full whitespace-nowrap text-center font-black uppercase leading-none tracking-tight sm:mt-4 md:-mt-5 ${size}`}>
+            {t(copy.heading)}
             <span className="sr-only">Abdul Jalil Memon, Software Engineer</span>
           </h1>
         </FadeIn>
@@ -46,13 +65,13 @@ export default function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-75 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22C55E]" />
             </span>
-            Available for opportunities
+            {t(copy.available)}
           </span>
           <p
             className="max-w-[160px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[220px] md:max-w-[280px]"
             style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
           >
-            a software engineer building backend systems that scale and llm evals that don't lie
+            {t(copy.tagline)}
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20} className="flex flex-col items-end gap-3">
@@ -62,9 +81,9 @@ export default function HeroSection() {
             className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#D7E2EA]/60 px-4 py-2 text-[10px] font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 sm:px-5 sm:text-xs md:text-sm"
           >
             <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-            Download CV
+            {t(copy.cv)}
           </a>
-          <ContactButton href="#contact" />
+          <ContactButton href="#contact" label={t(copy.contact)} />
         </FadeIn>
       </div>
     </section>

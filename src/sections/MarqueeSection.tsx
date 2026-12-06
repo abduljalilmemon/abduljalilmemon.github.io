@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { marqueeShots, marqueeStats, type ShotTile } from '../data/marquee';
+import { useT } from '../i18n';
 
 const tileSize = 'h-[195px] w-[300px] sm:h-[270px] sm:w-[420px] shrink-0 rounded-2xl overflow-hidden';
 
@@ -23,12 +24,13 @@ function TextTile({ headline, caption }: { headline: string; caption: string }) 
 
 function ShotTileView({ tile }: { tile: ShotTile }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return <TextTile headline={tile.name} caption={tile.caption} />;
+  const t = useT();
+  if (failed) return <TextTile headline={t(tile.name)} caption={t(tile.caption)} />;
   return (
     <div className={`${tileSize} bg-[#15151A]`}>
       <img
         src={`/marquee/${tile.file}`}
-        alt={tile.alt}
+        alt={t(tile.alt)}
         loading="lazy"
         className="h-full w-full object-cover"
         onError={() => setFailed(true)}
@@ -41,6 +43,7 @@ export default function MarqueeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const row1 = useRef<HTMLDivElement>(null);
   const row2 = useRef<HTMLDivElement>(null);
+  const t = useT();
 
   useEffect(() => {
     // Rows hold three copies; -33.333% starts each row on its middle copy so neither edge ever shows a gap.
@@ -77,7 +80,7 @@ export default function MarqueeSection() {
   const stats = [...marqueeStats, ...marqueeStats, ...marqueeStats];
 
   return (
-    <section ref={sectionRef} aria-label="Selected work and results" className="bg-[#0C0C0C] pt-24 pb-10 sm:pt-32 md:pt-40">
+    <section ref={sectionRef} aria-label={t({ en: 'Selected work and results', de: 'Ausgewählte Arbeiten und Ergebnisse' })} className="bg-[#0C0C0C] pt-24 pb-10 sm:pt-32 md:pt-40">
       <div className="flex flex-col gap-3">
         <div ref={row1} className="flex w-max gap-3" style={{ willChange: 'transform', transform: 'translateX(-33.333%)' }}>
           {shots.map((t, i) => (
@@ -85,8 +88,8 @@ export default function MarqueeSection() {
           ))}
         </div>
         <div ref={row2} className="flex w-max gap-3" style={{ willChange: 'transform', transform: 'translateX(-33.333%)' }}>
-          {stats.map((t, i) => (
-            <TextTile key={i} headline={t.headline} caption={t.caption} />
+          {stats.map((s, i) => (
+            <TextTile key={i} headline={t(s.headline)} caption={t(s.caption)} />
           ))}
         </div>
       </div>

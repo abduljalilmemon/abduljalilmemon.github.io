@@ -157,3 +157,58 @@ export const projects: Project[] = [
     },
   },
 ];
+
+// German text for the cards. Names, tech chips and code panels stay as they are.
+type PanelKey = 'col1a' | 'col1b' | 'col2';
+export type ProjectDe = { category: string; summary: string; panels: Partial<Record<PanelKey, { alt: string; value?: string; caption?: string }>> };
+
+export const statusDe: Record<Project['status'], string> = { Running: 'Läuft', Shipped: 'Veröffentlicht', Building: 'In Arbeit' };
+export const actionDe: Record<string, string> = { Source: 'Quellcode', 'Live Demo': 'Live-Demo', 'In progress': 'In Arbeit' };
+
+export const projectsDe: Record<string, ProjectDe> = {
+  'Real-Time AI Voice Agent': {
+    category: 'KI-Agenten',
+    summary: 'Ein Sprachagent, der Anrufe in Echtzeit beantwortet, Antworten per RAG nachschlägt und selbstständig Termine bucht.',
+    panels: {
+      col1a: { alt: 'Titelbild des KI-Sprachagenten', value: 'Echtzeit', caption: 'Sprache rein, Sprache raus über WebSockets' },
+      col1b: { alt: 'Live-Transkript eines Anrufers, der eine Zahnreinigung bucht' },
+      col2: { alt: 'Der Sprachagent bestätigt eine Buchung, daneben das Live-Ereignisprotokoll' },
+    },
+  },
+  FireChronos: {
+    category: 'NASA Space Apps · 2. Platz',
+    summary: 'Eine Geodaten-Plattform, mit der sich 25 Jahre Brandaktivität in Europa aus NASA-MODIS- und VIIRS-Daten erkunden lassen, mit einer Methode, die den Sensorwechsel korrigiert.',
+    panels: {
+      col1a: { alt: 'FireChronos-Intro: unser Sonnensystem, die Brandgeschichte unseres Planeten', value: '25 Jahre', caption: 'europäische Brandgeschichte' },
+      col1b: { alt: 'Heatmap der Branderkennungen pro Monat, 2020 bis 2026', value: '2.', caption: 'NASA Space Apps · für das globale Judging nominiert' },
+      col2: { alt: 'Karte der Satelliten-Branderkennungen in Europa' },
+    },
+  },
+  SwapCheck: {
+    category: 'Agenten-Evaluation',
+    summary: 'Zeigt statistisch belegt, ob ein KI-Agent mit Werkzeugen sicher auf ein günstigeres Modell wechseln kann: SHIP, HOLD oder INCONCLUSIVE, entschieden per gepaartem Bootstrap über realistische Szenarien.',
+    panels: {
+      col1a: { alt: 'SwapCheck-Screenshot', caption: 'oder INCONCLUSIVE, mit der noch nötigen Stichprobengröße' },
+      col1b: { alt: 'SwapCheck-Screenshot' },
+      col2: { alt: 'SwapCheck-Screenshot' },
+    },
+  },
+  'Human-AI Group Decision': {
+    category: 'Forschungsplattform',
+    summary: 'Ein Echtzeit-Experiment, in dem Menschen und KI-Agenten gemeinsam chatten und abstimmen, ohne zu wissen, wer wer ist. Der Server verrät nie, wer Mensch und wer KI ist, und die KI tippt und antwortet wie ein Mensch.',
+    panels: {
+      col1a: { alt: 'Drei Spieler, zwei Runden, eine Abstimmung: Wer ist Mensch, wer ist KI?', value: 'Blind', caption: 'keine Nachricht verrät Mensch oder KI' },
+      col1b: { alt: 'Wie die Blindbedingung gewahrt bleibt' },
+      col2: { alt: 'Der Bildschirm für die geheime Abstimmung nach einer Runde' },
+    },
+  },
+  AgentMeter: {
+    category: 'KI-Kostenkontrolle',
+    summary: 'Ein Budget-Schutzschalter für KI-Agenten. Ein OpenAI-kompatibler Proxy gibt jedem Agentenlauf ein Budget und lehnt einen Aufruf ab, bevor er das Modell erreicht, wenn der Lauf das Budget sprengen würde oder in einer Schleife hängt.',
+    panels: {
+      col1a: { alt: 'AgentMeter-Laufbericht: Schutzschalter offen, Schleife erkannt', caption: 'abgelehnt, bevor das Modell aufgerufen wird, also kostenlos' },
+      col1b: { alt: 'Prometheus zeigt Ausgaben und ausgelöste Schutzschalter von AgentMeter' },
+      col2: { alt: 'AgentMeter-Laufbudget, Aufrufstatistik und Verlauf des Schutzschalters' },
+    },
+  },
+};

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import FadeIn from './FadeIn';
+import { useT } from '../i18n';
 
 declare global {
   interface Window {
@@ -483,6 +484,7 @@ function startEngine(): (() => void) | null {
  * The engine finds its elements by id, so the ids below must stay as they are.
  */
 export default function LivingPortrait() {
+  const t = useT();
   // StrictMode guard: never more than one engine alive. Dev mode runs start → stop → start;
   // each stop fully tears down, so the second start begins clean.
   const stopRef = useRef<(() => void) | null>(null);
@@ -503,7 +505,7 @@ export default function LivingPortrait() {
       <img
         id="faceFallback"
         src="/portrait/rest.webp"
-        alt="Portrait of Abdul Jalil Memon"
+        alt={t({ en: 'Portrait of Abdul Jalil Memon', de: 'Porträt von Abdul Jalil Memon' })}
         draggable={false}
         style={{ aspectRatio: '1 / 1' }}
         onError={e => {

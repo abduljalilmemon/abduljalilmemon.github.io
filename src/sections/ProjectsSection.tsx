@@ -3,7 +3,8 @@ import { ExternalLink, Github } from 'lucide-react';
 import { useRef, useState, type CSSProperties } from 'react';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
-import { projects, type Panel as PanelData, type Project } from '../data/projects';
+import { actionDe, projects, projectsDe, statusDe, type Panel as PanelData, type Project } from '../data/projects';
+import { useLang, useT } from '../i18n';
 
 const panelShape = 'rounded-[40px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden';
 const fallbackStyle: CSSProperties = {
@@ -89,6 +90,15 @@ const BOTTOM_H = 'clamp(160px, 22vw, 340px)';
 function Card({ p, index, total, progress }: { p: Project; index: number; total: number; progress: MotionValue<number> }) {
   const targetScale = 1 - (total - 1 - index) * 0.03;
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
+  const { lang } = useLang();
+  const de = lang === 'de' ? projectsDe[p.name] : undefined;
+  // swap in the German alt text and stat caption, keep everything else
+  const panel = (k: 'col1a' | 'col1b' | 'col2'): PanelData => {
+    const base = p.panels[k], d = de?.panels[k];
+    if (!d) return base;
+    const f = base.fallback;
+    return { ...base, alt: d.alt, fallback: f.kind === 'stat' ? { ...f, value: d.value ?? f.value, caption: d.caption ?? f.caption } : f };
+  };
   return (
     <div className="sticky top-24 flex h-[85vh] items-start justify-center md:top-32">
       <motion.article
@@ -102,12 +112,12 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
             </span>
             <div className="flex flex-col gap-2 pt-1">
               <p className="text-xs uppercase tracking-widest text-[#D7E2EA]/60">
-                {p.category} · {p.status}
+                {de ? de.category : p.category} · {de ? statusDe[p.status] : p.status}
               </p>
               <h3 className="font-black uppercase leading-none text-[#D7E2EA]" style={{ fontSize: 'clamp(1.4rem, 3vw, 2.6rem)' }}>
                 {p.name}
               </h3>
-              <p className="max-w-xl text-sm font-light leading-relaxed text-[#D7E2EA]/70 sm:text-base">{p.summary}</p>
+              <p className="max-w-xl text-sm font-light leading-relaxed text-[#D7E2EA]/70 sm:text-base">{de ? de.summary : p.summary}</p>
               <div className="mt-1">
                 <Chips items={p.tech} />
               </div>
@@ -117,7 +127,7 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
             {p.actions.map(a => (
               <LiveProjectButton
                 key={a.label}
-                label={a.label}
+                label={de ? actionDe[a.label] ?? a.label : a.label}
                 href={a.href}
                 disabled={a.disabled}
                 icon={a.icon === 'github' ? Github : a.icon === 'external' ? ExternalLink : undefined}
@@ -129,10 +139,10 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
         {/* below 640px only the tall panel shows, so cards stay within a phone screen */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_3fr] sm:gap-4">
           <div className="hidden flex-col gap-3 sm:flex sm:gap-4">
-            <Panel panel={p.panels.col1a} tech={p.tech} height={TOP_H} />
-            <Panel panel={p.panels.col1b} tech={p.tech} height={BOTTOM_H} />
+            <Panel panel={panel('col1a')} tech={p.tech} height={TOP_H} />
+            <Panel panel={panel('col1b')} tech={p.tech} height={BOTTOM_H} />
           </div>
-          <Panel panel={p.panels.col2} tech={p.tech} height={`calc(${TOP_H} + ${BOTTOM_H} + 1rem)`} />
+          <Panel panel={panel('col2')} tech={p.tech} height={`calc(${TOP_H} + ${BOTTOM_H} + 1rem)`} />
         </div>
       </motion.article>
     </div>
@@ -142,6 +152,7 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
 export default function ProjectsSection() {
   const container = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: container, offset: ['start start', 'end end'] });
+  const t = useT();
 
   return (
     <section
@@ -150,7 +161,7 @@ export default function ProjectsSection() {
     >
       <FadeIn y={40}>
         <h2 className="hero-heading mb-12 text-center font-black uppercase leading-none tracking-tight sm:mb-16 md:mb-20" style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}>
-          Projects
+          {t({ en: 'Projects', de: 'Projekte' })}
         </h2>
       </FadeIn>
 
@@ -161,9 +172,12 @@ export default function ProjectsSection() {
       </div>
 
       <FadeIn className="mt-10 flex flex-col items-center gap-6 text-center">
-        <LiveProjectButton label="More on GitHub" href="https://github.com/abduljalilmemon" icon={Github} />
+        <LiveProjectButton label={t({ en: 'More on GitHub', de: 'Mehr auf GitHub' })} href="https://github.com/abduljalilmemon" icon={Github} />
         <p className="max-w-3xl text-xs uppercase tracking-widest text-[#D7E2EA]/60">
-          Microservice health platform · Streaker (Monad Blitz 1st) · n8n sales automation · Super Mario in x86 assembly
+          {t({
+            en: 'Microservice health platform · Streaker (Monad Blitz 1st) · n8n sales automation · Super Mario in x86 assembly',
+            de: 'Microservice-Health-Plattform · Streaker (Monad Blitz, 1. Platz) · n8n-Vertriebsautomatisierung · Super Mario in x86-Assembler',
+          })}
         </p>
       </FadeIn>
     </section>

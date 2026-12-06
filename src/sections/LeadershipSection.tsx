@@ -1,6 +1,7 @@
 import { Megaphone, Users, Wallet, type LucideIcon } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import { GRAD } from '../components/GradientDefs';
+import { useLang, useT } from '../i18n';
 
 type Role = {
   role: string;
@@ -12,7 +13,7 @@ type Role = {
   stats?: { value: string; label: string }[];
 };
 
-const featured: Role = {
+const featuredEn: Role = {
   role: 'Speaker (Co-Lead), Public Relations & Communication',
   org: 'Student Council (StuRa) · BTU Cottbus-Senftenberg',
   period: '2026 – present',
@@ -31,7 +32,7 @@ const featured: Role = {
   ],
 };
 
-const others: Role[] = [
+const othersEn: Role[] = [
   {
     role: 'Finance Manager',
     org: 'Pakistan Student Association (PSA) · BTU',
@@ -43,6 +44,41 @@ const others: Role[] = [
     role: 'Member',
     org: 'JALTA · student consulting network',
     period: '2026 – present',
+    icon: Users,
+  },
+];
+
+const featuredDe: Role = {
+  role: 'Sprecher (Co-Leitung), Öffentlichkeitsarbeit & Kommunikation',
+  org: 'Studierendenrat (StuRa) · BTU Cottbus-Senftenberg',
+  period: '2026 – heute',
+  icon: Megaphone,
+  summary: 'Ich leite das Referat gemeinsam und habe seine offizielle Richtlinie für Öffentlichkeitsarbeit und Kommunikation mitverfasst.',
+  highlights: [
+    'Den campusweiten Welcome Back Fotowettbewerb organisiert: drei Kategorien und eine zweistufige Jury-Bewertung mit Bonus für Instagram-Engagement.',
+    'Sponsoren gewonnen (Studierendenwerk Ost:Brandenburg, FSR AI) und mich mit dem International Relations Office und der BTU-Kommunikation abgestimmt.',
+    'Die Instagram-Kampagne von @sturabtucs von Anfang bis Ende betreut, dann die Ausstellung in der Bibliothek und die Preisverleihung moderiert, inklusive Druckproduktion, Budget und Abrechnung.',
+  ],
+  stats: [
+    { value: '9', label: 'Finalisten' },
+    { value: '3', label: 'Gewinner' },
+    { value: '300 €', label: 'Preisgeld' },
+    { value: '2', label: 'Sponsoren' },
+  ],
+};
+
+const othersDe: Role[] = [
+  {
+    role: 'Finanzverantwortlicher',
+    org: 'Pakistanischer Studierendenverein (PSA) · BTU',
+    period: '2026 – heute',
+    icon: Wallet,
+    summary: 'Ich verwalte das Budget und die Ausgaben des Vereins.',
+  },
+  {
+    role: 'Mitglied',
+    org: 'JALTA · studentisches Beratungsnetzwerk',
+    period: '2026 – heute',
     icon: Users,
   },
 ];
@@ -66,11 +102,15 @@ function Head({ r }: { r: Role }) {
 }
 
 export default function LeadershipSection() {
+  const t = useT();
+  const { lang } = useLang();
+  const featured = lang === 'de' ? featuredDe : featuredEn;
+  const others = lang === 'de' ? othersDe : othersEn;
   return (
     <section id="leadership" className="px-5 pb-24 sm:px-8 sm:pb-28 md:px-10 md:pb-32">
       <FadeIn y={40}>
         <h2 className="hero-heading mb-12 text-center font-black uppercase leading-none tracking-tight sm:mb-16 md:mb-20" style={{ fontSize: 'clamp(2.6rem, 10.5vw, 160px)' }}>
-          Leadership
+          {t({ en: 'Leadership', de: 'Engagement' })}
         </h2>
       </FadeIn>
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 lg:grid-cols-3">

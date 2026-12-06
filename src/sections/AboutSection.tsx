@@ -5,6 +5,7 @@ import AnimatedText from '../components/AnimatedText';
 import ContactButton from '../components/ContactButton';
 import LiveProjectButton from '../components/LiveProjectButton';
 import { GRAD } from '../components/GradientDefs';
+import { useT } from '../i18n';
 
 type Deco = {
   icon: LucideIcon;
@@ -43,12 +44,15 @@ function GlossyTile({ icon: Icon, rotate, bob }: Pick<Deco, 'icon' | 'rotate' | 
   );
 }
 
-const TEXT =
-  "With more than five years in backend engineering, i build python systems that stay fast under load, from search and messaging pipelines in cybersecurity to llm evaluation at turing. Now i'm doing my master's in ai in cottbus and building tools that test ai agents before they ship. Let's build something reliable together!";
+const TEXT = {
+  en: "With more than five years in backend engineering, i build python systems that stay fast under load, from search and messaging pipelines in cybersecurity to llm evaluation at turing. Now i'm doing my master's in ai in cottbus and building tools that test ai agents before they ship. Let's build something reliable together!",
+  de: 'Seit mehr als fünf Jahren baue ich im Backend Python-Systeme, die auch unter Last schnell bleiben: von Such- und Messaging-Pipelines in der Cybersicherheit bis zur LLM-Evaluation bei Turing. Jetzt mache ich meinen Master in KI in Cottbus und entwickle Werkzeuge, die KI-Agenten testen, bevor sie live gehen. Lassen Sie uns gemeinsam etwas Zuverlässiges bauen!',
+};
 
-const chips = ['5+ years', 'M.Sc. AI · BTU', 'Cottbus, DE'];
+const chips = { en: ['5+ years', 'M.Sc. AI · BTU', 'Cottbus, DE'], de: ['5+ Jahre', 'M.Sc. KI · BTU', 'Cottbus, DE'] };
 
 export default function AboutSection() {
+  const t = useT();
   return (
     <section id="about" className="relative flex min-h-screen items-center justify-center px-5 py-20 sm:px-8 md:px-10">
       {decos.map((d, i) => (
@@ -61,17 +65,17 @@ export default function AboutSection() {
         <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
           <FadeIn delay={0} y={40}>
             <h2 className="hero-heading text-center font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}>
-              About me
+              {t({ en: 'About me', de: 'Über mich' })}
             </h2>
           </FadeIn>
           <div className="flex flex-col items-center gap-8">
             <AnimatedText
-              text={TEXT}
+              text={t(TEXT)}
               className="max-w-[600px] text-center font-medium leading-relaxed text-[#D7E2EA]"
               style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
             />
             <ul className="flex flex-wrap justify-center gap-3">
-              {chips.map((c, i) => (
+              {t(chips).map((c, i) => (
                 <FadeIn as="li" key={c} delay={i * 0.1} y={16}>
                   <span className="inline-block rounded-full border border-[#D7E2EA]/25 px-4 py-2 text-xs uppercase tracking-widest text-[#D7E2EA] sm:text-sm">
                     {c}
@@ -82,8 +86,8 @@ export default function AboutSection() {
           </div>
         </div>
         <FadeIn y={20} className="flex flex-wrap items-center justify-center gap-4">
-          <ContactButton href="#contact" />
-          <LiveProjectButton label="Download CV" href="/cv.pdf" icon={Download} />
+          <ContactButton href="#contact" label={t({ en: 'Contact Me', de: 'Kontakt' })} />
+          <LiveProjectButton label={t({ en: 'Download CV', de: 'Lebenslauf' })} href="/cv.pdf" icon={Download} />
         </FadeIn>
       </div>
     </section>
