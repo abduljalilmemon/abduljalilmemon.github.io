@@ -75,6 +75,7 @@ function Panel({ panel, tech, height }: { panel: PanelData; tech: string[]; heig
           alt={panel.alt}
           loading="lazy"
           className="h-full w-full object-cover"
+          style={panel.position ? { objectPosition: panel.position } : undefined}
           onError={() => setFailed(true)}
         />
       )}

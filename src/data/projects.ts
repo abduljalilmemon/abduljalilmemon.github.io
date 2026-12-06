@@ -6,7 +6,8 @@ export type Fallback =
   | { kind: 'stat'; value: string; caption: string }
   | { kind: 'stack' }; // renders the project's tech chips as a tag cloud
 
-export type Panel = { image: string; alt: string; fallback: Fallback };
+// position: CSS object-position, for when the panel crops the image (mostly on phones)
+export type Panel = { image: string; alt: string; fallback: Fallback; position?: string };
 
 // To turn "In progress" into a real link later, give the action an href and remove `disabled`.
 export type Action = { label: string; href?: string; icon?: 'github' | 'external'; disabled?: boolean };
@@ -32,11 +33,12 @@ export const projects: Project[] = [
     tech: ['LangGraph', 'Deepgram STT', 'Edge TTS', 'FastAPI', 'WebSockets', 'ChromaDB'],
     actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/voice-agent', icon: 'github' }],
     panels: {
-      col1a: { image: 'voice-agent-1.webp', alt: 'Voice agent screenshot', fallback: { kind: 'stat', value: 'Real-time', caption: 'speech in, speech out over WebSockets' } },
-      col1b: { image: 'voice-agent-2.webp', alt: 'Voice agent screenshot', fallback: { kind: 'stack' } },
+      col1a: { image: 'voice-agent-1.webp', alt: 'AI Voice Agent title card', fallback: { kind: 'stat', value: 'Real-time', caption: 'speech in, speech out over WebSockets' } },
+      col1b: { image: 'voice-agent-2.webp', alt: 'Live transcript of a caller booking a cleaning', fallback: { kind: 'stack' } },
       col2: {
         image: 'voice-agent-3.webp',
-        alt: 'Voice agent screenshot',
+        alt: 'Voice agent confirming a booking, with the live event log',
+        position: 'right center',
         fallback: {
           kind: 'terminal',
           lines: [
@@ -105,11 +107,11 @@ export const projects: Project[] = [
     tech: ['FastAPI', 'WebSockets', 'React', 'PostgreSQL', 'Docker', 'Anthropic', 'Gemini'],
     actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/human-ai-group-decision', icon: 'github' }],
     panels: {
-      col1a: { image: 'group-decision-1.webp', alt: 'Human-AI Group Decision screenshot', fallback: { kind: 'stat', value: 'Blind', caption: 'no payload ever reveals human or AI' } },
-      col1b: { image: 'group-decision-2.webp', alt: 'Human-AI Group Decision screenshot', fallback: { kind: 'stack' } },
+      col1a: { image: 'group-decision-1.webp', alt: 'Three players, two rounds, one vote: who is human, who is AI?', fallback: { kind: 'stat', value: 'Blind', caption: 'no payload ever reveals human or AI' } },
+      col1b: { image: 'group-decision-2.webp', alt: 'How the blind condition holds', fallback: { kind: 'stack' } },
       col2: {
         image: 'group-decision-3.webp',
-        alt: 'Human-AI Group Decision screenshot',
+        alt: 'The secret vote screen after a round',
         fallback: {
           kind: 'terminal',
           lines: [
