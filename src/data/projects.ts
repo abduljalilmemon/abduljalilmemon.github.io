@@ -63,9 +63,9 @@ export const projects: Project[] = [
     tech: ['NASA MODIS', 'VIIRS', 'Geospatial', 'Remote sensing', 'Data science'],
     actions: [{ label: 'Live Demo', href: 'https://nasa-hackaton-2026.vercel.app', icon: 'external' }],
     panels: {
-      col1a: { image: 'firechronos-1.webp', alt: 'FireChronos screenshot', fallback: { kind: 'stat', value: '25 years', caption: 'of European fire history' } },
-      col1b: { image: 'firechronos-2.webp', alt: 'FireChronos screenshot', fallback: { kind: 'stat', value: '2nd', caption: 'NASA Space Apps · global judging nominee' } },
-      col2: { image: 'firechronos-3.webp', alt: 'FireChronos screenshot', fallback: { kind: 'stack' } },
+      col1a: { image: 'firechronos-1.webp', alt: 'FireChronos intro: our solar system, our planet’s fire story', fallback: { kind: 'stat', value: '25 years', caption: 'of European fire history' } },
+      col1b: { image: 'firechronos-2.webp', alt: 'Heatmap of fire detections per month, 2020 to 2026', fallback: { kind: 'stat', value: '2nd', caption: 'NASA Space Apps · global judging nominee' } },
+      col2: { image: 'firechronos-3.webp', alt: 'Map of satellite fire detections across Europe', fallback: { kind: 'stack' } },
     },
   },
   {
@@ -136,11 +136,12 @@ export const projects: Project[] = [
     tech: ['FastAPI', 'Redis', 'Prometheus', 'OpenAI-compatible', 'Webhooks', 'Python'],
     actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/agentmeter', icon: 'github' }],
     panels: {
-      col1a: { image: 'agentmeter-1.webp', alt: 'AgentMeter screenshot', fallback: { kind: 'stat', value: '429', caption: 'refused before the model is called, so it costs nothing' } },
-      col1b: { image: 'agentmeter-2.webp', alt: 'AgentMeter screenshot', fallback: { kind: 'stack' } },
+      col1a: { image: 'agentmeter-1.webp', alt: 'AgentMeter run report: breaker open, loop detected', fallback: { kind: 'stat', value: '429', caption: 'refused before the model is called, so it costs nothing' } },
+      col1b: { image: 'agentmeter-2.webp', alt: 'Prometheus showing AgentMeter spend and breaker trips', fallback: { kind: 'stack' } },
       col2: {
         image: 'agentmeter-3.webp',
-        alt: 'AgentMeter screenshot',
+        alt: 'AgentMeter run budget, call stats and breaker history',
+        position: 'left top',
         fallback: {
           kind: 'terminal',
           lines: [
