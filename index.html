@@ -33,9 +33,11 @@
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <!-- the portrait is the largest thing above the fold (removed on case-study pages by scripts/pages.mjs) -->
+    <link rel="preload" as="image" href="/portrait/rest.webp" type="image/webp" fetchpriority="high" crossorigin="anonymous" />
+
+    <!-- Kanit is self-hosted (public/fonts, SIL OFL); the heading weight is needed first -->
+    <link rel="preload" as="font" href="/fonts/kanit-900-latin.woff2" type="font/woff2" crossorigin="anonymous" />
 
     <!-- who this site is about, for search engines (no email or phone here on purpose) -->
     <script type="application/ld+json">

@@ -1,7 +1,8 @@
 # Portrait pictures
 
 The living portrait loads `/portrait/<name>.webp` for each name below. Any missing file is skipped, so the
-page works with only `rest.webp` and gets richer as you add more.
+page works with only `rest.webp` and gets richer as you add more. The build checks which files exist
+and only requests those (restart `npm run dev` after adding a picture).
 
 ## Rules for every picture
 

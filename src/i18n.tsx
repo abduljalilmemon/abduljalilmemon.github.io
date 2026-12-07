@@ -79,12 +79,12 @@ export function LangToggle({ className = '' }: { className?: string }) {
           onClick={() => setLang(l)}
           aria-pressed={lang === l}
           lang={l}
-          aria-label={l === 'en' ? 'English' : 'Deutsch'}
           className={`rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-widest transition-colors sm:px-2.5 sm:text-xs ${
             lang === l ? 'bg-[#D7E2EA] text-[#0C0C0C]' : 'text-[#D7E2EA]/70 hover:text-[#D7E2EA]'
           }`}
         >
           {l}
+          <span className="sr-only">{l === 'en' ? ' English' : ' Deutsch'}</span>
         </button>
       ))}
     </div>

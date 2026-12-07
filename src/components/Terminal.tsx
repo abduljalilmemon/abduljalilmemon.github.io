@@ -233,6 +233,15 @@ export default function Terminal() {
         role="dialog"
         aria-modal="true"
         aria-label="Terminal"
+        onKeyDown={e => {
+          // keep Tab inside the dialog (close button, links in the output, the input)
+          if (e.key !== 'Tab') return;
+          const items = [...e.currentTarget.querySelectorAll<HTMLElement>('button, a[href], input')];
+          if (!items.length) return;
+          const first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }}
         className="flex h-[70vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#D7E2EA]/15 bg-[#0C0C0C] shadow-[0_20px_80px_rgba(118,33,176,0.35)]"
       >
         <div className="flex items-center gap-2 border-b border-[#D7E2EA]/10 px-4 py-3">

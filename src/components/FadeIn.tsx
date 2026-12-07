@@ -24,10 +24,23 @@ type Props = {
   x?: number;
   y?: number;
   id?: string;
+  /** For content on the first screen: a CSS animation that starts on the first frame and runs on the
+   *  compositor, instead of waiting for an IntersectionObserver and a JS animation on a busy main thread.
+   *  Same delay, duration, offset and easing. */
+  css?: boolean;
 };
 
-export default function FadeIn({ as = 'div', children, className, style, delay = 0, duration = 0.7, x = 0, y = 30, id }: Props) {
+export default function FadeIn({ as = 'div', children, className, style, delay = 0, duration = 0.7, x = 0, y = 30, id, css }: Props) {
   const reduce = useReducedMotion();
+  if (css) {
+    const Tag = as as ElementType;
+    const anim = { ['--fx' as string]: `${x}px`, ['--fy' as string]: `${y}px`, animationDuration: `${duration}s`, animationDelay: `${delay}s` };
+    return (
+      <Tag id={id} className={`fade-in-css ${className ?? ''}`} style={{ ...style, ...anim }}>
+        {children}
+      </Tag>
+    );
+  }
   const M = motionFor(as);
   return (
     <M

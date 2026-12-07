@@ -94,7 +94,7 @@ export default function ContactSection() {
         </a>
       </FadeIn>
 
-      <div className="mt-24 flex flex-col items-center gap-3 text-xs uppercase tracking-widest text-[#D7E2EA]/40">
+      <div className="mt-24 flex flex-col items-center gap-3 text-xs uppercase tracking-widest text-[#D7E2EA]/60">
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('jalil:term-open'))}
@@ -103,8 +103,9 @@ export default function ContactSection() {
         >
           <TerminalSquare className="h-3.5 w-3.5" aria-hidden="true" />
           {t({ en: 'open terminal', de: 'Terminal öffnen' })}
-          <span className={found.length === flags.length ? 'text-[#4ADE80]' : ''} aria-label={t({ en: `${found.length} of ${flags.length} hidden flags found`, de: `${found.length} von ${flags.length} versteckten Flags gefunden` })}>
-            ⚑ {found.length}/{flags.length}
+          <span className={found.length === flags.length ? 'text-[#4ADE80]' : ''}>
+            <span aria-hidden="true">⚑ {found.length}/{flags.length}</span>
+            <span className="sr-only">{t({ en: `, ${found.length} of ${flags.length} hidden flags found`, de: `, ${found.length} von ${flags.length} versteckten Flags gefunden` })}</span>
           </span>
         </button>
         <LangToggle />

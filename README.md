@@ -16,7 +16,8 @@ npm run preview   # serve dist/ at http://localhost:4173
 |---|---|
 | Sections | `src/sections/` |
 | Living portrait (engine + markup) | `src/components/LivingPortrait.tsx` |
-| Portrait pictures | `public/portrait/` (see its README) |
+| Portrait pictures | `public/portrait/` (see its README); the list of files is read when the build or dev server starts, so restart `npm run dev` after adding one |
+| Font | Kanit, self-hosted in `public/fonts/` (weights 300, 400, 500, 900; licence `OFL.txt`) |
 | Marquee screenshots | `public/marquee/`, names in `src/data/marquee.ts` |
 | Project card images | `public/projects/`, names in `src/data/projects.ts` |
 | Case studies (`/work/<slug>/`) | text in `src/data/caseStudies.ts`, page in `src/pages/CaseStudyPage.tsx`, card link in `caseStudySlug` (`src/data/projects.ts`), extra images in `public/work/` |

@@ -43,7 +43,11 @@ function render(page, lang) {
   h = set(h, 'name="twitter:title"', 'content', page.title[lang]);
   h = set(h, 'name="twitter:description"', 'content', page.description[lang]);
   h = set(h, 'name="twitter:image"', 'content', image[lang]);
-  if (page.path !== '/') h = h.replace(/<meta property="og:type" content="website" \/>/, '<meta property="og:type" content="article" />');
+  if (page.path !== '/') {
+    h = h.replace(/<meta property="og:type" content="website" \/>/, '<meta property="og:type" content="article" />');
+    // only the home page shows the portrait
+    h = h.replace(/\s*<!-- the portrait is[^>]*-->\s*<link rel="preload" as="image" href="\/portrait\/rest.webp"[^>]*>/, '');
+  }
   return h;
 }
 

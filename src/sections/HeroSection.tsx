@@ -29,7 +29,13 @@ export default function HeroSection() {
   const size = lang === 'de' ? 'text-[13vw] sm:text-[13.5vw] md:text-[14vw] lg:text-[14vw]' : 'text-[17vw] sm:text-[18vw] md:text-[19vw] lg:text-[20vw]';
   return (
     <section id="top" className="relative flex h-screen flex-col" style={{ overflowX: 'clip' }}>
-      <FadeIn as="nav" delay={0} y={-20} className="relative z-20 px-4 pt-6 sm:px-6 md:px-10 md:pt-8">
+      <a
+        href="#about"
+        className="sr-only z-50 rounded-full bg-[#D7E2EA] px-4 py-2 text-sm font-medium uppercase tracking-widest text-[#0C0C0C] focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+      >
+        {t({ en: 'Skip to content', de: 'Zum Inhalt springen' })}
+      </a>
+      <FadeIn css as="nav" delay={0} y={-20} className="relative z-20 px-4 pt-6 sm:px-6 md:px-10 md:pt-8">
         <ul className="flex items-center justify-between gap-2">
           {links.map(l => (
             <li key={l.href}>
@@ -48,7 +54,7 @@ export default function HeroSection() {
       </FadeIn>
 
       <div className="overflow-hidden">
-        <FadeIn delay={0.15} y={40}>
+        <FadeIn css delay={0.15} y={40}>
           <h1 className={`hero-heading mt-6 w-full whitespace-nowrap text-center font-black uppercase leading-none tracking-tight sm:mt-4 md:-mt-5 ${size}`}>
             {t(copy.heading)}
             <span className="sr-only">Abdul Jalil Memon, Software Engineer</span>
@@ -59,7 +65,7 @@ export default function HeroSection() {
       <LivingPortrait />
 
       <div className="relative z-20 mt-auto flex items-end justify-between px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
-        <FadeIn delay={0.35} y={20}>
+        <FadeIn css delay={0.35} y={20}>
           <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/30 px-3 py-1 text-[10px] uppercase tracking-widest text-[#D7E2EA] sm:text-xs">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-75 motion-reduce:animate-none" />
@@ -74,7 +80,7 @@ export default function HeroSection() {
             {t(copy.tagline)}
           </p>
         </FadeIn>
-        <FadeIn delay={0.5} y={20} className="flex flex-col items-end gap-3">
+        <FadeIn css delay={0.5} y={20} className="flex flex-col items-end gap-3">
           <a
             href="/cv.pdf"
             download="Abdul-Jalil-Memon-CV.pdf"

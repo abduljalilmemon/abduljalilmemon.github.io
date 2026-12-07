@@ -117,7 +117,7 @@ export default function ExperienceSection() {
           href="/cv.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-[#0C0C0C] px-8 py-3 text-sm uppercase tracking-widest text-white transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0C0C0C] px-8 py-3 text-sm uppercase tracking-widest text-white transition-opacity hover:opacity-80 focus-visible:outline-[#0C0C0C]"
         >
           <FileText className="h-4 w-4" aria-hidden="true" />
           {t({ en: 'Full CV (PDF)', de: 'Vollständiger Lebenslauf (PDF)' })}

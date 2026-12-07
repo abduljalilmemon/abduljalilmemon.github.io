@@ -174,8 +174,24 @@ function startEngine(): (() => void) | null {
   const tex: Record<string, WebGLTexture> = {};
   const param = () => { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); };
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-  const load = (name: string) => new Promise<HTMLImageElement | null>(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = url(IDS[name]); });
-  function upload(name: string, img: HTMLImageElement) { const t = gl.createTexture()!; glObjects.textures.push(t); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); param(); tex[name] = t; }
+  // speed pass: skip faces that have no picture yet (the original requested them and got a 404)
+  const have = new Set(__PORTRAITS__);
+  const exists = (name: string) => !have.size || have.has(IDS[name]);
+  const load = (name: string) => !exists(name) ? Promise.resolve(null) : new Promise<HTMLImageElement | null>(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = url(IDS[name]); });
+  // Chrome and Firefox decode and premultiply an ImageBitmap off the main thread, which makes the
+  // upload a fast copy. WebGL ignores UNPACK_PREMULTIPLY for bitmaps, so it is asked for here instead.
+  // Safari keeps the <img> path: it doesn't reliably honour premultiplyAlpha.
+  const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+  const useBitmap = typeof createImageBitmap === 'function' && !isSafari;
+  const loadBitmap = async (name: string): Promise<ImageBitmap | null> => {
+    if (!exists(name)) return null;
+    try {
+      const r = await fetch(url(IDS[name]));
+      if (!r.ok) return null;
+      return await createImageBitmap(await r.blob(), {premultiplyAlpha: 'premultiply', colorSpaceConversion: 'default'});
+    } catch { return null; }
+  };
+  function upload(name: string, img: TexImageSource) { const t = gl.createTexture()!; glObjects.textures.push(t); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); param(); tex[name] = t; }
 
   function hitMap(img: HTMLImageElement) {
     const a = document.createElement('canvas'); a.width = a.height = 128;
@@ -454,14 +470,48 @@ function startEngine(): (() => void) | null {
   (async () => {
     const base = await load('rest');
     if (!base || dead) return;
+    try { await base.decode(); } catch { /* decoded on first use instead */ }
+    if (dead) return;
     upload('rest', base); hitMap(base);
     if (fallback) { fallback.style.visibility = 'hidden'; hidFallback = true; }
     ready = true; tStart = performance.now(); rafId = requestAnimationFrame(frame);
-    const take = async (n: string) => { const img = await load(n); if (img && !dead) upload(n, img); };
+    // Speed pass (not in the original engine): pictures used to download six at a time and each
+    // was decoded and uploaded on the main thread as it arrived, ~57 long tasks in a row. Now each
+    // is decoded off the main thread (img.decode) and uploaded one at a time when the browser is
+    // idle, in the order he needs them. A face that isn't loaded yet is simply skipped, as before.
+    const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(() => fn(), {timeout: 1500}) : setTimeout(fn, 30));
+    let uploads = Promise.resolve();
+    const take = async (n: string) => {
+      let img: TexImageSource | null = useBitmap ? await loadBitmap(n) : null;
+      if (!img) {
+        const el = await load(n);
+        if (el) { try { await el.decode(); } catch { /* decoded at upload instead */ } }
+        img = el;
+      }
+      if (!img || dead) return;
+      // queue uploads so at most one runs per idle slot
+      const src = img;
+      uploads = uploads.then(() => new Promise<void>(res => idle(() => { if (!dead) upload(n, src); if (src instanceof ImageBitmap) src.close(); res(); })));
+      await uploads;
+    };
+    const pool = async (names: string[], width: number) => {
+      let i = 0;
+      await Promise.all(Array.from({length: width}, async () => { while (i < names.length && !dead) await take(names[i++]); }));
+    };
     await take('closed'); await take('half');
-    const names = Object.keys(IDS).filter(n => !['rest', 'closed', 'half'].includes(n));
-    let i = 0;
-    await Promise.all(Array.from({length: 6}, async () => { while (i < names.length && !dead) await take(names[i++]); }));
+    // the rest waits until the page itself (fonts, scripts, first pictures) has finished loading,
+    // so ~2 MB of faces never compete with what the first screen needs
+    if (document.readyState !== 'complete') await new Promise(res => window.addEventListener('load', res, {once: true}));
+    // 1. gaze ring: his eyes follow the cursor
+    const gaze = [...new Set(RING.map(c => EYEFILE[c]))];
+    await pool(gaze, 3);
+    // 2. faces for hover, tap, drag and shaking
+    const touch = ['shock', 'ouch', 'scared', 'grin', ...Object.values(ZONES.hover), ...Object.values(ZONES.tap).filter(v => !v.startsWith('act:')), 'wind', 'sick'];
+    const touchSet = [...new Set(touch)].filter(n => n in IDS);
+    await pool(touchSet, 2);
+    // 3. everything else (idle acts start after 30 s at the earliest)
+    const done = new Set(['rest', 'closed', 'half', ...gaze, ...touchSet]);
+    await pool(Object.keys(IDS).filter(n => !done.has(n)), 2);
   })();
 
   return () => {
@@ -490,8 +540,13 @@ export default function LivingPortrait() {
   const stopRef = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (stopRef.current) return;
-    stopRef.current = startEngine() ?? (() => {});
+    // Speed pass: start in a task of its own after the first paint. WebGL setup takes a few hundred
+    // ms on a slow phone; the fallback <img> shows the same resting face until the engine takes over.
+    let started = false;
+    const timer = window.setTimeout(() => { started = true; stopRef.current = startEngine() ?? (() => {}); }, 0);
+    stopRef.current = () => clearTimeout(timer);
     return () => {
+      if (!started) clearTimeout(timer);
       stopRef.current?.();
       stopRef.current = null;
     };
@@ -500,11 +555,12 @@ export default function LivingPortrait() {
   return (
     <div className="hero-portrait-wrap" id="magnetWrap">
       {/* FadeIn replaces the template's CSS fade-in (data-delay 600, --fade-y 30px) */}
-      <FadeIn delay={0.6} y={30}>
+      <FadeIn css delay={0.6} y={30}>
     <div className="hero-portrait-inner" id="magnetInner">
       <img
         id="faceFallback"
         src="/portrait/rest.webp"
+        crossOrigin="anonymous" // same request mode as the preload and the engine, so it downloads once
         alt={t({ en: 'Portrait of Abdul Jalil Memon', de: 'Porträt von Abdul Jalil Memon' })}
         draggable={false}
         style={{ aspectRatio: '1 / 1' }}
