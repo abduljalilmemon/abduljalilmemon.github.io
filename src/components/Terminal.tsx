@@ -119,7 +119,7 @@ export default function Terminal() {
   const commands: Record<string, () => Line[]> = {
     help: () => HELP.map(([c, d]): Line => [k(pad(c, 12)), dim(d)]),
     whoami: () => [
-      [{ t: 'Abdul Jalil Memon (Jay)', c: 'str' }, ' · Software Engineer · Cottbus, Germany'],
+      [{ t: 'Abdul Jalil Memon', c: 'str' }, ' · Software Engineer · Cottbus, Germany'],
       [dim("Backend systems that scale and LLM evals that don't lie. M.Sc. AI student at BTU.")],
       [{ t: 'open to working student, internship and full-time roles', c: 'ok' }],
     ],
