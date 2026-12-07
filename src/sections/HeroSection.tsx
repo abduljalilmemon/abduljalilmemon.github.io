@@ -73,6 +73,13 @@ export default function HeroSection() {
             </span>
             {t(copy.available)}
           </span>
+          {/* full name on the first screen, so the site matches the CV and LinkedIn at a glance */}
+          <p
+            className="mb-2 max-w-[170px] font-medium uppercase leading-tight tracking-wider text-white sm:max-w-none"
+            style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.7rem)' }}
+          >
+            Abdul Jalil Memon
+          </p>
           <p
             className="max-w-[160px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[220px] md:max-w-[280px]"
             style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
