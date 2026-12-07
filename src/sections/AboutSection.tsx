@@ -55,6 +55,8 @@ const availability = [
   { label: { en: 'Start', de: 'Start' }, value: { en: 'Available now', de: 'Ab sofort' } },
   { label: { en: 'Where', de: 'Ort' }, value: { en: 'Cottbus · Berlin · remote · anywhere in Germany', de: 'Cottbus · Berlin · remote · überall in Deutschland' } },
   { label: { en: 'Work permit', de: 'Arbeitserlaubnis' }, value: { en: 'Student residence permit, Werkstudent hours allowed', de: 'Aufenthaltserlaubnis zum Studium, Werkstudententätigkeit erlaubt' } },
+  // the German version of the site shouldn't suggest fluent German: update the level as it improves
+  { label: { en: 'Languages', de: 'Sprachen' }, value: { en: 'English (fluent) · German (A2, learning)', de: 'Englisch (fließend) · Deutsch (A2, lerne ich gerade)' } },
 ];
 
 const chips = { en: ['4+ years', 'M.Sc. AI · BTU', 'Cottbus, DE'], de: ['4+ Jahre', 'M.Sc. KI · BTU', 'Cottbus, DE'] };
