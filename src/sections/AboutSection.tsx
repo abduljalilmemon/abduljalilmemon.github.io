@@ -45,8 +45,8 @@ function GlossyTile({ icon: Icon, rotate, bob }: Pick<Deco, 'icon' | 'rotate' | 
 }
 
 const TEXT = {
-  en: "With more than five years in backend engineering, i build python systems that stay fast under load, from search and messaging pipelines in cybersecurity to llm evaluation at turing. Now i'm doing my master's in ai in cottbus and building tools that test ai agents before they ship. Let's build something reliable together!",
-  de: 'Seit mehr als fünf Jahren baue ich im Backend Python-Systeme, die auch unter Last schnell bleiben: von Such- und Messaging-Pipelines in der Cybersicherheit bis zur LLM-Evaluation bei Turing. Jetzt mache ich meinen Master in KI in Cottbus und entwickle Werkzeuge, die KI-Agenten testen, bevor sie live gehen. Lassen Sie uns gemeinsam etwas Zuverlässiges bauen!',
+  en: "With more than four years in backend engineering, i build python systems that stay fast under load, from search and messaging pipelines in cybersecurity to llm evaluation at turing. Now i'm doing my master's in ai in cottbus and building tools that test ai agents before they ship. Let's build something reliable together!",
+  de: 'Seit mehr als vier Jahren baue ich im Backend Python-Systeme, die auch unter Last schnell bleiben: von Such- und Messaging-Pipelines in der Cybersicherheit bis zur LLM-Evaluation bei Turing. Jetzt mache ich meinen Master in KI in Cottbus und entwickle Werkzeuge, die KI-Agenten testen, bevor sie live gehen. Lassen Sie uns gemeinsam etwas Zuverlässiges bauen!',
 };
 
 // Availability, for recruiters skimming the page. Update `start` when it changes.
@@ -57,7 +57,7 @@ const availability = [
   { label: { en: 'Work permit', de: 'Arbeitserlaubnis' }, value: { en: 'Student residence permit, Werkstudent hours allowed', de: 'Aufenthaltserlaubnis zum Studium, Werkstudententätigkeit erlaubt' } },
 ];
 
-const chips = { en: ['5+ years', 'M.Sc. AI · BTU', 'Cottbus, DE'], de: ['5+ Jahre', 'M.Sc. KI · BTU', 'Cottbus, DE'] };
+const chips = { en: ['4+ years', 'M.Sc. AI · BTU', 'Cottbus, DE'], de: ['4+ Jahre', 'M.Sc. KI · BTU', 'Cottbus, DE'] };
 
 export default function AboutSection() {
   const t = useT();
