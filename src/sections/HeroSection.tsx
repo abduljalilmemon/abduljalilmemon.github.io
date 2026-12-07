@@ -2,7 +2,7 @@ import { Download } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import ContactButton from '../components/ContactButton';
 import LivingPortrait from '../components/LivingPortrait';
-import { LangToggle, useT } from '../i18n';
+import { LangToggle, useLang, useT } from '../i18n';
 
 const links = [
   { label: { en: 'About', de: 'Über mich' }, href: '#about' },
@@ -12,6 +12,7 @@ const links = [
 ];
 
 const copy = {
+  heading: { en: 'Hi, i’m jay', de: 'Hi, ich bin Jay' },
   available: { en: 'Available now', de: 'Ab sofort verfügbar' },
   tagline: {
     en: "a software engineer building backend systems that scale and llm evals that don't lie",
@@ -23,7 +24,9 @@ const copy = {
 
 export default function HeroSection() {
   const t = useT();
-  const size = 'text-[15.5vw]';
+  const { lang } = useLang();
+  // the German heading is four letters longer, so it gets a smaller size to stay on one line
+  const size = lang === 'de' ? 'text-[13vw] sm:text-[13.5vw] md:text-[14vw] lg:text-[14vw]' : 'text-[17vw] sm:text-[18vw] md:text-[19vw] lg:text-[20vw]';
   return (
     <section id="top" className="relative flex h-screen flex-col" style={{ overflowX: 'clip' }}>
       <a
@@ -53,7 +56,8 @@ export default function HeroSection() {
       <div className="overflow-hidden">
         <FadeIn css delay={0.15} y={40}>
           <h1 className={`hero-heading mt-6 w-full whitespace-nowrap text-center font-black uppercase leading-none tracking-tight sm:mt-4 md:-mt-5 ${size}`}>
-            Abdul Jalil<span className="sr-only"> Memon, Software Engineer</span>
+            {t(copy.heading)}
+            <span className="sr-only">Abdul Jalil Memon, Software Engineer</span>
           </h1>
         </FadeIn>
       </div>
@@ -69,6 +73,13 @@ export default function HeroSection() {
             </span>
             {t(copy.available)}
           </span>
+          {/* full name on the first screen, so the site matches the CV and LinkedIn at a glance */}
+          <p
+            className="mb-2 max-w-[170px] font-medium uppercase leading-tight tracking-wider text-white sm:max-w-none"
+            style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.7rem)' }}
+          >
+            Abdul Jalil Memon
+          </p>
           <p
             className="max-w-[160px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[220px] md:max-w-[280px]"
             style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
