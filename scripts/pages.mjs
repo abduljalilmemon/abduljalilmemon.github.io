@@ -64,6 +64,23 @@ for (const page of pages) {
   }
 }
 
+// GitHub Pages serves 404.html for every address that doesn't exist, at that address, in either
+// language; the app then shows its not-found page. It has no address of its own, so no canonical
+// URL or language alternates.
+const notFound = {
+  path: '/404.html',
+  noindex: true,
+  title: { en: 'Page not found -- Abdul Jalil Memon' },
+  description: { en: 'This page doesn’t exist. Abdul Jalil Memon, software engineer in Cottbus.' },
+};
+writeFileSync(
+  join(dist, '404.html'),
+  render(notFound, 'en')
+    .replace(/\s*<link rel="(canonical|alternate)"[^>]*>/g, '')
+    .replace(/\s*<meta property="og:url"[^>]*>/, ''),
+);
+written.push('404.html');
+
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
