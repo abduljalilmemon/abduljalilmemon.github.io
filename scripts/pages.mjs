@@ -1,7 +1,8 @@
 // Runs after `vite build`. GitHub Pages serves static files, so every page needs its own
 // index.html for link previews and search engines (they don't run JavaScript). This writes one per
 // page and language from dist/index.html, with its own title, description, canonical URL,
-// language alternates and preview image, and generates dist/sitemap.xml.
+// language alternates and preview image, and generates dist/sitemap.xml (pages marked noindex
+// get a robots noindex tag and are left out of it).
 // The pages are listed in src/data/pages.json; the app reads the same file.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -48,6 +49,8 @@ function render(page, lang) {
     // only the home page shows the portrait
     h = h.replace(/\s*<!-- the portrait is[^>]*-->\s*<link rel="preload" as="image" href="\/portrait\/rest.webp"[^>]*>/, '');
   }
+  // pages like the privacy notice: reachable, but not worth a search result
+  if (page.noindex) h = h.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />');
   return h;
 }
 
@@ -65,6 +68,7 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages
+  .filter(p => !p.noindex)
   .flatMap(p =>
     ['en', 'de'].map(
       lang => `  <url>

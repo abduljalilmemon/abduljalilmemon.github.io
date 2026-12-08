@@ -44,6 +44,18 @@
         "en": "A LangGraph voice agent that answers questions and books appointments: architecture, evals, and how streaming cut the wait for a spoken reply from 5.2 s to 2.5 s.",
         "de": "Ein LangGraph-Sprachagent, der Fragen beantwortet und Termine bucht: Architektur, Evals und wie Streaming die Wartezeit auf die gesprochene Antwort von 5,2 s auf 2,5 s gesenkt hat."
       }
+    },
+    {
+      "path": "/privacy/",
+      "noindex": true,
+      "title": {
+        "en": "Privacy -- Abdul Jalil Memon",
+        "de": "Datenschutz -- Abdul Jalil Memon"
+      },
+      "description": {
+        "en": "What happens to your data on abduljalilmemon.github.io: hosting, browser storage, email and your rights.",
+        "de": "Was mit Ihren Daten auf abduljalilmemon.github.io passiert: Hosting, Speicherung im Browser, E-Mail und Ihre Rechte."
+      }
     }
   ]
 }

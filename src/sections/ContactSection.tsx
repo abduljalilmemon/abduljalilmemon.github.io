@@ -4,7 +4,7 @@ import FadeIn from '../components/FadeIn';
 import ContactButton from '../components/ContactButton';
 import { flags } from '../data/incidents';
 import { useFlags } from '../lib/flags';
-import { LangToggle, useT } from '../i18n';
+import { LangToggle, useHref, useT } from '../i18n';
 
 // The address is assembled at runtime so it never appears as one string in the HTML.
 const parts = ['abduljaleelmemon3', '@', 'gmail.com'];
@@ -23,6 +23,7 @@ export default function ContactSection() {
   const timer = useRef(0);
   const found = useFlags();
   const t = useT();
+  const href = useHref();
 
   useEffect(() => {
     setEmail(parts.join(''));
@@ -112,6 +113,9 @@ export default function ContactSection() {
         <p>
           © {new Date().getFullYear()} Abdul Jalil Memon · {t({ en: 'Built with React and Claude Code', de: 'Gebaut mit React und Claude Code' })}
         </p>
+        <a href={href('/privacy/')} className="underline-offset-4 transition-colors hover:text-[#D7E2EA] hover:underline">
+          {t({ en: 'Privacy', de: 'Datenschutz' })}
+        </a>
       </div>
     </section>
   );

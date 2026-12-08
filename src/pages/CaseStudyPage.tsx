@@ -212,6 +212,11 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
           </span>
           <ArrowRight className="h-7 w-7 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </a>
+        <p className="mt-10 text-center text-xs uppercase tracking-widest text-[#D7E2EA]/60">
+          <a href={href('/privacy/')} className="underline-offset-4 transition-colors hover:text-[#D7E2EA] hover:underline">
+            {t({ en: 'Privacy', de: 'Datenschutz' })}
+          </a>
+        </p>
       </footer>
     </main>
   );
