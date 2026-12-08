@@ -18,7 +18,7 @@ const copy = {
     en: "a software engineer building backend systems that scale and llm evals that don't lie",
     de: 'Software Engineer für Backend-Systeme, die skalieren, und LLM-Evals, die nicht lügen',
   },
-  cv: { en: 'Download CV', de: 'Lebenslauf' },
+  cv: { en: 'Download CV', de: 'Lebenslauf (EN)' },
   contact: { en: 'Contact Me', de: 'Kontakt' },
 };
 
@@ -93,7 +93,7 @@ export default function HeroSection() {
             download="Abdul-Jalil-Memon-CV.pdf"
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-[#D7E2EA]/60 px-4 py-2 text-[10px] font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 sm:px-5 sm:text-xs md:text-sm"
           >
-            <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 max-[380px]:hidden sm:h-4 sm:w-4" aria-hidden="true" />
             {t(copy.cv)}
           </a>
           <ContactButton href="#contact" label={t(copy.contact)} />

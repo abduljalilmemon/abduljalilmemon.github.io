@@ -12,7 +12,7 @@ const ui = {
   next: { en: 'Next case study', de: 'Nächste Fallstudie' },
   talk: { en: 'Want to talk about this?', de: 'Möchten Sie darüber sprechen?' },
   contact: { en: 'Contact Me', de: 'Kontakt' },
-  cv: { en: 'Download CV', de: 'Lebenslauf' },
+  cv: { en: 'Download CV', de: 'Lebenslauf (EN)' },
   missing: { en: 'This case study doesn’t exist.', de: 'Diese Fallstudie gibt es nicht.' },
 };
 

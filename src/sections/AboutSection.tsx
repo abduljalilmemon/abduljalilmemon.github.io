@@ -116,7 +116,7 @@ export default function AboutSection() {
         </div>
         <FadeIn y={20} className="flex flex-wrap items-center justify-center gap-4">
           <ContactButton href="#contact" label={t({ en: 'Contact Me', de: 'Kontakt' })} />
-          <LiveProjectButton label={t({ en: 'Download CV', de: 'Lebenslauf' })} href="/cv.pdf" icon={Download} />
+          <LiveProjectButton label={t({ en: 'Download CV', de: 'Lebenslauf (EN)' })} href="/cv.pdf" icon={Download} />
         </FadeIn>
       </div>
     </section>
