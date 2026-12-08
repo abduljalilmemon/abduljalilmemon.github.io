@@ -6,6 +6,7 @@ import AboutSection from './sections/AboutSection';
 import SkillsSection from './sections/SkillsSection';
 import ExperienceSection from './sections/ExperienceSection';
 import ProjectsSection from './sections/ProjectsSection';
+import RecommendationsSection from './sections/RecommendationsSection';
 import RecognitionSection from './sections/RecognitionSection';
 import LeadershipSection from './sections/LeadershipSection';
 import ContactSection from './sections/ContactSection';
@@ -40,6 +41,7 @@ export default function App() {
             <ExperienceSection />
           </div>
           <ProjectsSection />
+          <RecommendationsSection />
           <RecognitionSection />
           <LeadershipSection />
           <ContactSection />
