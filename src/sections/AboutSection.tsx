@@ -53,7 +53,7 @@ const TEXT = {
 const availability = [
   { label: { en: 'Open to', de: 'Offen für' }, value: { en: 'Werkstudent · internship · full-time', de: 'Werkstudent · Praktikum · Vollzeit' } },
   { label: { en: 'Start', de: 'Start' }, value: { en: 'Available now', de: 'Ab sofort' } },
-  { label: { en: 'Where', de: 'Ort' }, value: { en: 'Cottbus · Berlin · remote · anywhere in Germany', de: 'Cottbus · Berlin · remote · überall in Deutschland' } },
+  { label: { en: 'Where', de: 'Ort' }, value: { en: 'Cottbus · Berlin · Dresden · remote · anywhere in Germany', de: 'Cottbus · Berlin · Dresden · remote · überall in Deutschland' } },
   { label: { en: 'Work permit', de: 'Arbeitserlaubnis' }, value: { en: 'Student residence permit, Werkstudent hours allowed', de: 'Aufenthaltserlaubnis zum Studium, Werkstudententätigkeit erlaubt' } },
   // the German version of the site shouldn't suggest fluent German: update the level as it improves
   { label: { en: 'Languages', de: 'Sprachen' }, value: { en: 'English (fluent) · German (A2, learning)', de: 'Englisch (fließend) · Deutsch (A2, lerne ich gerade)' } },

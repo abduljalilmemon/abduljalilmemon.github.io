@@ -57,8 +57,8 @@ export default function ContactSection() {
       <FadeIn delay={0.1} y={20}>
         <p className="mt-6 max-w-xl font-light text-[#D7E2EA] sm:text-lg">
           {t({
-            en: 'Open to working student, internship and full-time roles in Berlin, Cottbus, Dresden or remote.',
-            de: 'Offen für Werkstudenten-, Praktikums- und Vollzeitstellen in Berlin, Cottbus, Dresden oder remote.',
+            en: 'Open to working student, internship and full-time roles in Cottbus, Berlin, Dresden, remote or anywhere in Germany.',
+            de: 'Offen für Werkstudenten-, Praktikums- und Vollzeitstellen in Cottbus, Berlin, Dresden, remote oder überall in Deutschland.',
           })}
         </p>
       </FadeIn>
