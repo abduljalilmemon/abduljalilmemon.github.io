@@ -3,7 +3,7 @@
 // GitHub and other outgoing links. The script loads after the page has finished loading, so it
 // costs nothing on first paint. GoatCounter ignores localhost and the preview server by itself.
 // Leave CODE empty to turn stats off.
-const CODE: string = '';
+const CODE: string = 'abduljalilmemon';
 /** The privacy page describes visitor stats only while they are switched on. */
 export const analyticsOn = CODE !== '';
 
