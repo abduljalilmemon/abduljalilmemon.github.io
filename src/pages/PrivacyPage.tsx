@@ -140,13 +140,14 @@ const sections: Section[] = [
     body: () => ({
       en: (
         <p>
-          Fonts and images are served from this site itself; nothing is loaded from Google Fonts or other third parties, and there are no embedded videos, maps or social
+          Fonts and images are served from this site itself; nothing is loaded from Google Fonts or other third parties{analyticsOn ? ' apart from the GoatCounter script described above' : ''}, and there are no embedded videos, maps or social
           media plugins. Links to LinkedIn, GitHub and project pages take you to other sites, whose privacy policies apply from then on.
         </p>
       ),
       de: (
         <p>
-          Schriften und Bilder werden von dieser Website selbst ausgeliefert; nichts wird von Google Fonts oder anderen Dritten geladen, und es gibt keine eingebetteten
+          Schriften und Bilder werden von dieser Website selbst ausgeliefert;{' '}
+          {analyticsOn ? 'außer dem oben beschriebenen GoatCounter-Skript wird nichts' : 'nichts wird'} von Google Fonts oder anderen Dritten geladen, und es gibt keine eingebetteten
           Videos, Karten oder Social-Media-Plugins. Links zu LinkedIn, GitHub und Projektseiten führen zu anderen Websites, für die ab dann deren Datenschutzerklärungen gelten.
         </p>
       ),
