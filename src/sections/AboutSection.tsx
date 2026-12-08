@@ -51,7 +51,7 @@ const TEXT = {
 
 // Availability, for recruiters skimming the page. Update `start` when it changes.
 const availability = [
-  { label: { en: 'Open to', de: 'Offen für' }, value: { en: 'Werkstudent · internship · full-time', de: 'Werkstudent · Praktikum · Vollzeit' } },
+  { label: { en: 'Open to', de: 'Offen für' }, value: { en: 'Werkstudent · internship · full-time from 2028', de: 'Werkstudent · Praktikum · Vollzeit ab 2028' } },
   { label: { en: 'Start', de: 'Start' }, value: { en: 'Available now', de: 'Ab sofort' } },
   { label: { en: 'Where', de: 'Ort' }, value: { en: 'Cottbus · Berlin · Dresden · remote · anywhere in Germany', de: 'Cottbus · Berlin · Dresden · remote · überall in Deutschland' } },
   { label: { en: 'Work permit', de: 'Arbeitserlaubnis' }, value: { en: 'Student residence permit, Werkstudent hours allowed', de: 'Aufenthaltserlaubnis zum Studium, Werkstudententätigkeit erlaubt' } },

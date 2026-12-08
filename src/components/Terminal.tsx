@@ -121,7 +121,7 @@ export default function Terminal() {
     whoami: () => [
       [{ t: 'Abdul Jalil Memon (Jay)', c: 'str' }, ' · Software Engineer · Cottbus, Germany'],
       [dim("Backend systems that scale and LLM evals that don't lie. M.Sc. AI student at BTU.")],
-      [{ t: 'open to working student, internship and full-time roles', c: 'ok' }],
+      [{ t: 'open to working student and internship roles now, full-time from 2028', c: 'ok' }],
     ],
     experience: () => roles.map((r): Line => [{ t: pad(r.dates, 21), c: 'val' }, `${r.title} @ `, { t: r.company, c: 'str' }]),
     projects: () => projects.map((p): Line => [{ t: pad(`[${p.status}]`, 11), c: p.status === 'Building' ? 'val' : 'ok' }, p.name, dim(` · ${p.category}`)]),
