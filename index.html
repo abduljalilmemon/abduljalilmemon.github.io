@@ -38,6 +38,9 @@
 
     <!-- Kanit is self-hosted (public/fonts, SIL OFL); the heading weight is needed first -->
     <link rel="preload" as="font" href="/fonts/kanit-900-latin.woff2" type="font/woff2" crossorigin="anonymous" />
+    <!-- the bold name on the first screen (removed on other pages by scripts/pages.mjs); found late
+         otherwise, it held up the first paint by 0.2 s on Lighthouse's mobile test -->
+    <link rel="preload" as="font" href="/fonts/kanit-700-latin.woff2" type="font/woff2" crossorigin="anonymous" />
 
     <!-- who this site is about, for search engines (no email or phone here on purpose) -->
     <script type="application/ld+json">

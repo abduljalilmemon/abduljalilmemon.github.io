@@ -48,6 +48,7 @@ function render(page, lang) {
     h = h.replace(/<meta property="og:type" content="website" \/>/, '<meta property="og:type" content="article" />');
     // only the home page shows the portrait
     h = h.replace(/\s*<!-- the portrait is[^>]*-->\s*<link rel="preload" as="image" href="\/portrait\/rest.webp"[^>]*>/, '');
+    h = h.replace(/\s*<!-- the bold name on the first screen[\s\S]*?-->\s*<link rel="preload" as="font" href="\/fonts\/kanit-700-latin.woff2"[^>]*>/, '');
   }
   // pages like the privacy notice: reachable, but not worth a search result
   if (page.noindex) h = h.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />');
