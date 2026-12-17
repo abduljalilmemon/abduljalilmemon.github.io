@@ -8,6 +8,10 @@ and only requests those (restart `npm run dev` after adding a picture).
 
 - Square **1024 × 1024**, **WebP**, **transparent background** (the alpha channel decides where your head is
   for grabbing and hover; a solid background breaks both).
+- Encoded at **quality 80 with lossless alpha**, about 65 KB each (sharp:
+  `webp({ quality: 80, alphaQuality: 100, effort: 6, smartSubsample: true })` with `keepIccProfile()`).
+  Higher quality roughly doubles the size for skin grain nobody sees at display size; never compress the
+  alpha, or grabbing and hover stop matching the head's outline.
 - **Pixel-aligned with `rest.webp`**: same framing, head position, size and shoulders. Only the expression,
   eyes or hair colour change.
 - Framing: head and shoulders centred; eyes about 45% from the top, nose tip about 54%, mouth about 64%,
