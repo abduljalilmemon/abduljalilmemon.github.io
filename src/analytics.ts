@@ -1,7 +1,10 @@
 // Visitor stats with GoatCounter (https://www.goatcounter.com): no cookies, no personal data stored.
 // Counts one page view per page load, plus clicks that matter: CV download, email, LinkedIn,
-// GitHub and other outgoing links. The script loads after the page has finished loading, so it
-// costs nothing on first paint. GoatCounter ignores localhost and the preview server by itself.
+// GitHub and other outgoing links. The script comes from another server, and on a slow phone
+// connecting to it competed with the portrait (about 0.8 s later on Lighthouse's mobile test), so it
+// loads only on the visitor's first scroll, tap or key press, or 3 s after the page has loaded.
+// Clicks before that are queued and sent once it is ready. A visit that leaves within those first
+// seconds without touching anything is not counted. GoatCounter ignores localhost by itself.
 // Leave CODE empty to turn stats off.
 const CODE: string = 'abduljalilmemon';
 /** The privacy page describes visitor stats only while they are switched on. */
@@ -36,15 +39,25 @@ function eventFor(a: HTMLAnchorElement): string | null {
 
 export function startAnalytics() {
   if (!CODE) return;
+  const queue: string[] = [];
+  const send = (name: string) => window.goatcounter?.count({ path: name, title: document.title, event: true });
+  let started = false;
+  const triggers = ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'] as const;
   const load = () => {
+    if (started) return;
+    started = true;
+    triggers.forEach(t => removeEventListener(t, load));
     const s = document.createElement('script');
     s.async = true;
     s.src = 'https://gc.zgo.at/count.js';
     s.dataset.goatcounter = `https://${CODE}.goatcounter.com/count`;
+    s.onload = () => queue.splice(0).forEach(send);
     document.head.appendChild(s);
   };
-  if (document.readyState === 'complete') load();
-  else addEventListener('load', load, { once: true });
+  triggers.forEach(t => addEventListener(t, load, { once: true, passive: true }));
+  const later = () => setTimeout(load, 3000);
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later, { once: true });
 
   // one listener for the whole page, so links in sections that mount later are counted too
   document.addEventListener(
@@ -53,7 +66,9 @@ export function startAnalytics() {
       const a = (e.target as Element | null)?.closest?.('a');
       if (!a) return;
       const name = eventFor(a);
-      if (name) window.goatcounter?.count({ path: name, title: document.title, event: true });
+      if (!name) return;
+      if (window.goatcounter?.count) send(name);
+      else queue.push(name);
     },
     { capture: true },
   );
