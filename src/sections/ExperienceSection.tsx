@@ -21,7 +21,7 @@ const rolesEn: Role[] = [
     company: 'TechnoGenics · Remote',
     bullets: [
       'Led a team of six developers through PR reviews and delivery.',
-      'Designed an ANTLR query interface that improved query accuracy by 35%.',
+      'Designed a structured ANTLR query interface that made search more capable and queries more accurate.',
       'Raised Kafka batch handling from 5,000 to 50,000 IOCs per message (10×).',
       'Led Angular and TypeScript UI work on cybersecurity search and subscriptions.',
     ],
@@ -55,7 +55,7 @@ const rolesDe: Role[] = [
     company: 'TechnoGenics · Remote',
     bullets: [
       'Führte ein Team von sechs Entwicklern durch PR-Reviews und Auslieferung.',
-      'Entwarf eine ANTLR-Abfrageschnittstelle, die die Abfragegenauigkeit um 35 % verbesserte.',
+      'Entwarf eine strukturierte ANTLR-Abfrageschnittstelle, die die Suche leistungsfähiger und Abfragen genauer machte.',
       'Steigerte das Kafka-Batch-Handling von 5.000 auf 50.000 IOCs pro Nachricht (10×).',
       'Leitete die UI-Arbeit mit Angular und TypeScript an Cybersecurity-Suche und Abonnements.',
     ],

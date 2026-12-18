@@ -28,7 +28,6 @@ export const marqueeStats: TextTile[] = [
   { headline: { en: '10× Kafka throughput', de: '10× Kafka-Durchsatz' }, caption: { en: '5,000 → 50,000 IOCs per message', de: '5.000 → 50.000 IOCs pro Nachricht' } },
   { headline: { en: '1,000+ tasks a day', de: '1.000+ Aufgaben pro Tag' }, caption: { en: 'Flask + RabbitMQ on GCP', de: 'Flask + RabbitMQ auf GCP' } },
   { headline: { en: '20+ crawlers → Neo4j', de: '20+ Crawler → Neo4j' }, caption: { en: 'real-time Kafka streaming', de: 'Echtzeit-Streaming mit Kafka' } },
-  { headline: { en: '35% better query accuracy', de: '35 % genauere Abfragen' }, caption: { en: 'ANTLR query interface', de: 'ANTLR-Abfrageschnittstelle' } },
   { headline: { en: '50% faster analysis', de: '50 % schnellere Analyse' }, caption: { en: 'MongoDB + Redis caching', de: 'MongoDB + Redis-Caching' } },
   { headline: { en: 'Team of 6', de: 'Team von 6' }, caption: { en: 'led delivery and PR reviews', de: 'Auslieferung und PR-Reviews geleitet' } },
   { headline: same('NASA Space Apps'), caption: { en: '2nd place · FireChronos', de: '2. Platz · FireChronos' } },
