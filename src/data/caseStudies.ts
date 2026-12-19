@@ -466,6 +466,391 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+
+  // ---------------------------------------------------------------- AgentMeter
+  {
+    slug: 'agentmeter',
+    name: 'AgentMeter',
+    eyebrow: { en: 'AI cost control · own project', de: 'KI-Kostenkontrolle · eigenes Projekt' },
+    lede: {
+      en: 'An AI agent calls a model again and again in a loop. When a tool keeps failing or a retry never stops, it can keep calling all night, and providers only offer a rough monthly limit for the whole account. AgentMeter is an OpenAI-compatible proxy that gives every agent run its own budget and refuses the call that would overspend it, or that comes from an agent stuck in a loop, before that call reaches the model.',
+      de: 'Ein KI-Agent ruft ein Modell in einer Schleife immer wieder auf. Wenn ein Werkzeug ständig fehlschlägt oder ein Retry nie aufhört, kann er die ganze Nacht weiterrufen, und Anbieter bieten nur ein grobes Monatslimit für das ganze Konto. AgentMeter ist ein OpenAI-kompatibler Proxy, der jedem Agentenlauf ein eigenes Budget gibt und den Aufruf ablehnt, der es überziehen würde oder von einem Agenten in einer Schleife kommt, bevor dieser Aufruf das Modell erreicht.',
+    },
+    facts: [
+      { label: { en: 'Role', de: 'Rolle' }, value: { en: 'Design, code, tests and docs', de: 'Konzept, Code, Tests und Doku' } },
+      { label: { en: 'Stack', de: 'Stack' }, value: same('Python, FastAPI, Redis + Lua, tiktoken, Prometheus, Docker, LangGraph') },
+      { label: { en: 'Quality', de: 'Qualität' }, value: { en: 'Tested against a fake model, no real API calls; CI runs the multi-replica tests', de: 'Gegen ein Fake-Modell getestet, ohne echte API-Aufrufe; CI führt die Tests mit mehreren Replikas aus' } },
+      { label: { en: 'Status', de: 'Status' }, value: { en: 'Milestones M0–M6 done · speed benchmark not measured yet', de: 'Meilensteine M0–M6 fertig · Geschwindigkeits-Benchmark noch nicht gemessen' } },
+    ],
+    stats: [
+      { value: same('10 / 100'), label: { en: 'parallel calls let through when the budget fits 10', de: 'parallele Aufrufe durchgelassen, wenn das Budget für 10 reicht' } },
+      { value: same('3'), label: { en: 'nested budgets: run, agent per day, team per month', de: 'verschachtelte Budgets: Lauf, Agent pro Tag, Team pro Monat' } },
+      { value: same('50 / 75 / 90%'), label: { en: 'one-time budget alerts to Slack or a webhook', de: 'einmalige Budget-Warnungen an Slack oder einen Webhook' } },
+      { value: { en: '1 line', de: '1 Zeile' }, label: { en: 'to change in the agent: the base URL', de: 'im Agenten zu ändern: die Base-URL' } },
+    ],
+    links: [{ label: { en: 'Source on GitHub', de: 'Quellcode auf GitHub' }, href: 'https://github.com/abduljalilmemon/agentmeter' }],
+    cover: { size: [1144, 520], src: '/projects/agentmeter-1.webp', alt: { en: 'AgentMeter run report: breaker open after a loop was detected', de: 'AgentMeter-Laufbericht: Schutzschalter offen, nachdem eine Schleife erkannt wurde' } },
+    sections: [
+      {
+        heading: { en: 'The problem', de: 'Das Problem' },
+        blocks: [
+          {
+            kind: 'p',
+            text: {
+              en: 'Nothing watches one run of one agent and stops it when it goes wrong. A monthly account limit is far too coarse: by the time it trips, a single broken run may have spent the month’s money, and every healthy agent stops with it. I wanted a budget per run, checked before each call, that still holds when an agent fires many calls at once through several copies of the proxy.',
+              de: 'Nichts überwacht einen einzelnen Lauf eines Agenten und stoppt ihn, wenn er schiefgeht. Ein Monatslimit für das Konto ist viel zu grob: Bis es greift, kann ein einziger fehlerhafter Lauf das Geld des Monats verbraucht haben, und alle gesunden Agenten stehen mit still. Ich wollte ein Budget pro Lauf, das vor jedem Aufruf geprüft wird und auch dann hält, wenn ein Agent viele Aufrufe gleichzeitig über mehrere Kopien des Proxys schickt.',
+            },
+          },
+        ],
+      },
+      {
+        heading: { en: 'How it works', de: 'So funktioniert es' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              {
+                en: 'The agent keeps its normal OpenAI client and only changes the base URL. Optional headers name the run, its budget, the agent and the team; AgentMeter strips them before the request goes on, and passes the API key through without storing it.',
+                de: 'Der Agent behält seinen normalen OpenAI-Client und ändert nur die Base-URL. Optionale Header nennen Lauf, Budget, Agent und Team; AgentMeter entfernt sie, bevor die Anfrage weitergeht, und reicht den API-Schlüssel durch, ohne ihn zu speichern.',
+              },
+              {
+                en: 'Before the call: the most it could cost (the prompt counted with tiktoken, plus the longest answer the model may give) is put on hold in every budget the run belongs to. Check and hold are one Redis Lua script, so nothing can run in between.',
+                de: 'Vor dem Aufruf: Das Maximum, das er kosten kann (der Prompt, mit tiktoken gezählt, plus die längste erlaubte Antwort), wird in jedem Budget reserviert, zu dem der Lauf gehört. Prüfen und Reservieren sind ein einziges Redis-Lua-Skript, sodass nichts dazwischenkommen kann.',
+              },
+              {
+                en: 'After the call: the real token count from the answer is charged and the rest of the hold is freed, for plain and streaming responses alike.',
+                de: 'Nach dem Aufruf: Die echte Tokenzahl aus der Antwort wird abgerechnet und der Rest der Reservierung freigegeben, bei normalen wie bei Streaming-Antworten.',
+              },
+              {
+                en: 'A refused call gets HTTP 429 with a normal OpenAI-style error that says why (budget, loop or step cap), so the OpenAI library raises its usual error and doesn’t retry. The model is never called, so a refused call costs nothing.',
+                de: 'Ein abgelehnter Aufruf erhält HTTP 429 mit einem normalen Fehler im OpenAI-Format, der den Grund nennt (Budget, Schleife oder Schrittgrenze), sodass die OpenAI-Bibliothek ihren üblichen Fehler auslöst und nicht erneut versucht. Das Modell wird nie aufgerufen, ein abgelehnter Aufruf kostet also nichts.',
+              },
+            ],
+          },
+          {
+            kind: 'img',
+            src: '/projects/agentmeter-3.webp',
+            size: [932, 690],
+            alt: { en: 'AgentMeter run report: run budget, calls, steps, tokens, cost and the breaker’s history', de: 'AgentMeter-Laufbericht: Laufbudget, Aufrufe, Schritte, Tokens, Kosten und der Verlauf des Schutzschalters' },
+            caption: {
+              en: 'The run report page: money spent and on hold, calls, tokens, and when the breaker opened and why.',
+              de: 'Die Laufbericht-Seite: ausgegebenes und reserviertes Geld, Aufrufe, Tokens und wann und warum der Schutzschalter geöffnet hat.',
+            },
+          },
+        ],
+      },
+      {
+        heading: { en: 'Proving the budgets hold', de: 'Nachweis, dass die Budgets halten' },
+        blocks: [
+          {
+            kind: 'p',
+            text: {
+              en: 'A budget check that races under load is worse than none, because it looks safe. So the tests start two proxy servers on one Redis and fire calls at both at once. To show that the tests would catch a race, I swapped in a deliberately non-atomic version (check, wait, then write) and ran them again.',
+              de: 'Eine Budgetprüfung, die unter Last Wettlaufsituationen hat, ist schlimmer als keine, weil sie sicher aussieht. Deshalb starten die Tests zwei Proxy-Server auf einem Redis und schicken an beide gleichzeitig Aufrufe. Um zu zeigen, dass die Tests einen Wettlauf finden würden, habe ich absichtlich eine nicht atomare Version (prüfen, warten, dann schreiben) eingesetzt und sie erneut laufen lassen.',
+            },
+          },
+          {
+            kind: 'table',
+            head: { en: ['Test, 2 proxy replicas', 'Atomic', 'Non-atomic'], de: ['Test, 2 Proxy-Replikas', 'Atomar', 'Nicht atomar'] },
+            rows: {
+              en: [
+                ['100 parallel calls, run budget fits 10', '10 through', 'all 100 through'],
+                ['20 identical parallel calls, loop limit 3', '2 through', '14 to 19 through'],
+              ],
+              de: [
+                ['100 parallele Aufrufe, Laufbudget reicht für 10', '10 durch', 'alle 100 durch'],
+                ['20 gleiche parallele Aufrufe, Schleifengrenze 3', '2 durch', '14 bis 19 durch'],
+              ],
+            },
+            note: {
+              en: 'From the project’s progress log. With the atomic version the budget ended with spent exactly equal to the limit and nothing left on hold; the loop result held in 5 of 5 runs.',
+              de: 'Aus dem Fortschrittsprotokoll des Projekts. Mit der atomaren Version endete das Budget mit Ausgaben genau gleich dem Limit und ohne verbleibende Reservierung; das Schleifenergebnis hielt in 5 von 5 Läufen.',
+            },
+          },
+          {
+            kind: 'p',
+            text: {
+              en: 'The same habit runs through the rest of the suite: a check is broken on purpose (a >= turned into >, a missing NX on a Redis flag, a worker that acknowledges an alert before sending it) to confirm that some test fails.',
+              de: 'Dieselbe Gewohnheit zieht sich durch die übrigen Tests: Eine Prüfung wird absichtlich kaputt gemacht (aus >= wird >, ein fehlendes NX an einem Redis-Flag, ein Worker, der eine Warnung bestätigt, bevor er sie sendet), um sicherzugehen, dass ein Test fehlschlägt.',
+            },
+          },
+        ],
+      },
+      {
+        heading: { en: 'Stopping a stuck agent', de: 'Einen festgefahrenen Agenten stoppen' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              {
+                en: 'Each run has a circuit breaker. It opens when the same request comes 3 times, when the model asks for the same tool call 3 times in a row or circles between a few (A, B, A, B), or when the run makes more than 50 calls. All three numbers can be changed.',
+                de: 'Jeder Lauf hat einen Schutzschalter. Er öffnet, wenn dieselbe Anfrage 3-mal kommt, wenn das Modell 3-mal hintereinander denselben Werkzeugaufruf verlangt oder zwischen wenigen kreist (A, B, A, B), oder wenn der Lauf mehr als 50 Aufrufe macht. Alle drei Zahlen sind einstellbar.',
+              },
+              {
+                en: 'Values that change every turn, like timestamps and request ids, are ignored when comparing, so those loops are still caught.',
+                de: 'Werte, die sich in jeder Runde ändern, wie Zeitstempel und Request-IDs, werden beim Vergleich ignoriert, sodass auch diese Schleifen erkannt werden.',
+              },
+              {
+                en: 'With a cooldown set, a breaker opened by a loop goes half-open after the wait and lets one test call through. If that call loops again, it opens for another wait.',
+                de: 'Mit eingestellter Wartezeit wird ein durch eine Schleife geöffneter Schutzschalter danach halb offen und lässt einen Testaufruf durch. Wiederholt sich die Schleife, öffnet er für eine weitere Wartezeit.',
+              },
+              {
+                en: 'When many runs of one agent are stopped within 10 minutes, something they share is usually broken, so the whole agent can be paused (15 minutes by default).',
+                de: 'Werden viele Läufe eines Agenten innerhalb von 10 Minuten gestoppt, ist meist etwas Gemeinsames kaputt, daher kann der ganze Agent pausiert werden (standardmäßig 15 Minuten).',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { en: 'Decisions that mattered', de: 'Entscheidungen, auf die es ankam' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              {
+                en: 'Money in whole millionths of a dollar, never decimals, and costs always round up. Recorded spend can be a little above the bill, never below it.',
+                de: 'Geld in ganzen Millionstel Dollar, nie als Dezimalzahl, und Kosten werden immer aufgerundet. Die erfasste Summe kann etwas über der Rechnung liegen, nie darunter.',
+              },
+              {
+                en: 'Fail closed. A model with no configured price is refused, because a call that can’t be priced can’t be budgeted, and if Redis is down every call gets 503.',
+                de: 'Im Zweifel ablehnen. Ein Modell ohne konfigurierten Preis wird abgelehnt, weil ein Aufruf ohne Preis nicht budgetiert werden kann, und ist Redis nicht erreichbar, erhält jeder Aufruf 503.',
+              },
+              {
+                en: 'No lost costs. A call cut off by a crash is charged its worst case once its hold expires, and a cost that can’t be written while Redis is down is retried and kept on disk across restarts.',
+                de: 'Keine verlorenen Kosten. Ein durch einen Absturz abgebrochener Aufruf wird mit seinem Maximum belastet, sobald seine Reservierung abläuft, und Kosten, die bei ausgefallenem Redis nicht geschrieben werden können, werden erneut versucht und über Neustarts hinweg auf der Festplatte gehalten.',
+              },
+              {
+                en: 'One clock. Daily and monthly budget periods follow the Redis clock, not each replica’s own, so clock skew can’t charge a call near midnight to the wrong day.',
+                de: 'Eine Uhr. Tages- und Monatszeiträume folgen der Redis-Uhr, nicht der jeder Replika, damit Uhrabweichungen einen Aufruf kurz vor Mitternacht nicht dem falschen Tag zurechnen.',
+              },
+              {
+                en: 'Not a full AI gateway: no routing, caching or key storage. A gateway such as LiteLLM can sit behind it.',
+                de: 'Kein vollständiges KI-Gateway: kein Routing, kein Caching, keine Schlüsselverwaltung. Ein Gateway wie LiteLLM kann dahinter sitzen.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { en: 'Running it', de: 'Im Betrieb' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              {
+                en: 'An admin console shows each agent’s and team’s spend against its budget, the latest runs, which agents are stopped (with a reset button), and an audit trail of who reset what and when.',
+                de: 'Eine Admin-Konsole zeigt die Ausgaben jedes Agenten und Teams gegenüber dem Budget, die letzten Läufe, welche Agenten gestoppt sind (mit Reset-Knopf) und ein Audit-Protokoll, wer was wann zurückgesetzt hat.',
+              },
+              {
+                en: 'Admin tokens per operator, with read-only scope, rotation and expiry.',
+                de: 'Admin-Tokens pro Person, mit Nur-Lese-Rechten, Rotation und Ablaufdatum.',
+              },
+              {
+                en: 'One message each when a budget passes 50%, 75% and 90%, and when a run is stopped; Prometheus metrics for spend per agent, stops and timing.',
+                de: 'Je eine Nachricht, wenn ein Budget 50 %, 75 % und 90 % überschreitet und wenn ein Lauf gestoppt wird; Prometheus-Metriken für Ausgaben pro Agent, Stopps und Zeiten.',
+              },
+              {
+                en: 'A small LangGraph demo agent with a tool that always fails: AgentMeter answers the first three calls and refuses the fourth with reason “loop”.',
+                de: 'Ein kleiner LangGraph-Demo-Agent mit einem Werkzeug, das immer fehlschlägt: AgentMeter beantwortet die ersten drei Aufrufe und lehnt den vierten mit dem Grund „loop“ ab.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { en: 'Limits and next steps', de: 'Grenzen und nächste Schritte' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              { en: 'The overhead benchmark is written but not run yet, so no speed numbers are published.', de: 'Der Overhead-Benchmark ist geschrieben, aber noch nicht gelaufen, daher gibt es noch keine Geschwindigkeitszahlen.' },
+              { en: 'Only chat completions go through it, with or without streaming.', de: 'Nur Chat-Completions laufen hindurch, mit oder ohne Streaming.' },
+              { en: 'A loop that only changes a small counter (“attempt 3”, “attempt 4”) isn’t detected, so normal paging doesn’t look like a loop; the 50-call cap stops it instead.', de: 'Eine Schleife, die nur einen kleinen Zähler ändert („Versuch 3“, „Versuch 4“), wird nicht erkannt, damit normales Blättern nicht wie eine Schleife aussieht; die Grenze von 50 Aufrufen stoppt sie stattdessen.' },
+              { en: 'Alerts are delivered at least once, so a worker killed at the wrong moment can post one twice.', de: 'Warnungen werden mindestens einmal zugestellt, ein im falschen Moment beendeter Worker kann eine also doppelt senden.' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- Human-AI Group Decision
+  {
+    slug: 'human-ai-group-decision',
+    name: 'Human-AI Group Decision',
+    eyebrow: { en: 'Research platform · take-home assessment', de: 'Forschungsplattform · Take-Home-Aufgabe' },
+    lede: {
+      en: 'A real-time web app for a group decision experiment. Three players chat for two rounds of about a minute each, vote after each round for who should be the group’s Decision Maker, and then see the result. Each seat is filled by a human or an AI agent, and the experiment only works if nobody can tell which.',
+      de: 'Eine Echtzeit-Web-App für ein Experiment zu Gruppenentscheidungen. Drei Spieler chatten zwei Runden von je etwa einer Minute, stimmen nach jeder Runde ab, wer die Entscheidung für die Gruppe treffen soll, und sehen dann das Ergebnis. Jeder Platz wird von einem Menschen oder einem KI-Agenten besetzt, und das Experiment funktioniert nur, wenn niemand erkennen kann, von wem.',
+    },
+    facts: [
+      { label: { en: 'Context', de: 'Rahmen' }, value: { en: 'Take-home assessment for the Center for Humans and Machines (MPIB)', de: 'Take-Home-Aufgabe für das Center for Humans and Machines (MPIB)' } },
+      { label: { en: 'Stack', de: 'Stack' }, value: same('FastAPI, WebSockets, React, TypeScript, Tailwind, PostgreSQL, Docker') },
+      { label: { en: 'AI seats', de: 'KI-Plätze' }, value: { en: 'Gemini or Anthropic, with a scripted fallback', de: 'Gemini oder Anthropic, mit geskriptetem Fallback' } },
+      { label: { en: 'Run it', de: 'Starten' }, value: { en: 'One command: docker compose up --build, no .env needed', de: 'Ein Befehl: docker compose up --build, ohne .env' } },
+    ],
+    stats: [
+      { value: same('3'), label: { en: 'conditions: 3 humans, 2 + 1 AI, 1 + 2 AI', de: 'Bedingungen: 3 Menschen, 2 + 1 KI, 1 + 2 KI' } },
+      { value: same('1'), label: { en: 'file builds every message sent to a client', de: 'Datei baut jede Nachricht an einen Client' } },
+      { value: { en: '2–14 s', de: '2–14 s' }, label: { en: 'human-like delay before an AI reply', de: 'menschenähnliche Verzögerung vor einer KI-Antwort' } },
+      { value: { en: '60%', de: '60 %' }, label: { en: 'chance the AI answers a message (90% when named)', de: 'Chance, dass die KI antwortet (90 %, wenn angesprochen)' } },
+    ],
+    links: [{ label: { en: 'Source on GitHub', de: 'Quellcode auf GitHub' }, href: 'https://github.com/abduljalilmemon/human-ai-group-decision' }],
+    cover: { size: [560, 255], src: '/projects/group-decision-1.webp', alt: { en: 'Three players, two rounds, one vote: who is human, who is AI?', de: 'Drei Spieler, zwei Runden, eine Abstimmung: Wer ist Mensch, wer ist KI?' } },
+    sections: [
+      {
+        heading: { en: 'The problem', de: 'Das Problem' },
+        blocks: [
+          {
+            kind: 'p',
+            text: {
+              en: 'Hiding a “human” or “AI” label is the easy part. The harder part is everything that gives a player away: a session that starts the instant a lone human joins, an AI that always sits in the same seat, replies that arrive instantly or answer every message, a bot that says “as an AI”, or a payload that quietly carries the participant’s type. Each of those had to be closed off.',
+              de: 'Ein Etikett „Mensch“ oder „KI“ zu verstecken ist der einfache Teil. Schwieriger ist alles, was einen Spieler verrät: eine Sitzung, die sofort startet, wenn ein einzelner Mensch beitritt, eine KI, die immer auf demselben Platz sitzt, Antworten, die sofort kommen oder auf jede Nachricht eingehen, ein Bot, der „als KI“ sagt, oder eine Nachricht, die stillschweigend den Typ des Teilnehmers enthält. Jede dieser Lücken musste geschlossen werden.',
+            },
+          },
+        ],
+      },
+      {
+        heading: { en: 'How it works', de: 'So funktioniert es' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              {
+                en: 'The server owns every phase and deadline: waiting room, discussion, vote, round result, second discussion and vote, final result. Each state message carries the deadline and the server’s time, and the browser only renders it, so no client can extend a round or vote twice.',
+                de: 'Der Server bestimmt jede Phase und jede Frist: Warteraum, Diskussion, Abstimmung, Rundenergebnis, zweite Diskussion und Abstimmung, Endergebnis. Jede Statusnachricht enthält die Frist und die Serverzeit, und der Browser stellt sie nur dar, sodass kein Client eine Runde verlängern oder doppelt abstimmen kann.',
+              },
+              {
+                en: 'One FastAPI process holds the live sessions in memory, with asyncio timers; PostgreSQL is the record of sessions, messages, votes and every phase change. FastAPI also serves the built React app, so the API, WebSocket and page share one origin.',
+                de: 'Ein FastAPI-Prozess hält die laufenden Sitzungen im Speicher, mit asyncio-Timern; PostgreSQL ist das Protokoll von Sitzungen, Nachrichten, Stimmen und jedem Phasenwechsel. FastAPI liefert auch die gebaute React-App aus, sodass API, WebSocket und Seite denselben Ursprung haben.',
+              },
+              {
+                en: 'The condition (3 humans, 2 humans + 1 AI, or 1 human + 2 AI) is one block in a config file, validated at startup, so an invalid setup stops the app with a readable error.',
+                de: 'Die Bedingung (3 Menschen, 2 Menschen + 1 KI oder 1 Mensch + 2 KI) ist ein Block in einer Konfigurationsdatei, der beim Start geprüft wird, sodass eine ungültige Einstellung die App mit einer verständlichen Fehlermeldung stoppt.',
+              },
+            ],
+          },
+          {
+            kind: 'img',
+            src: '/projects/group-decision-3.webp',
+            size: [426, 315],
+            alt: { en: 'The secret vote screen after a round', de: 'Der Bildschirm für die geheime Abstimmung nach einer Runde' },
+            caption: { en: 'Ballots are secret and self-votes are allowed. Round 1 shows only an anonymous tally.', de: 'Stimmen sind geheim, und man darf für sich selbst stimmen. Runde 1 zeigt nur eine anonyme Auszählung.' },
+          },
+        ],
+      },
+      {
+        heading: { en: 'Keeping it blind', de: 'Die Blindbedingung halten' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              {
+                en: 'Every outbound payload, reconnect replays included, is built in one file from an explicit list of public fields. Tests assert that no payload contains a participant’s type or another player’s token, and no endpoint exposes type.',
+                de: 'Jede ausgehende Nachricht, auch beim Wiederverbinden, wird in einer einzigen Datei aus einer festen Liste öffentlicher Felder gebaut. Tests prüfen, dass keine Nachricht den Typ eines Teilnehmers oder das Token eines anderen Spielers enthält, und kein Endpunkt gibt den Typ preis.',
+              },
+              {
+                en: 'The waiting room shows no counts and always waits a random time, in every condition. Seat labels are shuffled per session, and player lists are always sorted by label, never by seat order.',
+                de: 'Der Warteraum zeigt keine Zahlen und wartet in jeder Bedingung eine zufällige Zeit. Platzbezeichnungen werden pro Sitzung gemischt, und Spielerlisten sind immer nach Bezeichnung sortiert, nie nach Sitzreihenfolge.',
+              },
+              {
+                en: 'Human and AI chat go through the same code path, and votes through another shared one. Every message uses the same component, styling and animation, and there are no typing indicators.',
+                de: 'Chat von Menschen und KI läuft über denselben Codepfad, Stimmen über einen weiteren gemeinsamen. Jede Nachricht nutzt dieselbe Komponente, Gestaltung und Animation, und es gibt keine Tipp-Anzeigen.',
+              },
+            ],
+          },
+          {
+            kind: 'img',
+            src: '/projects/group-decision-2.webp',
+            size: [504, 315],
+            alt: { en: 'How the blind condition holds: one payload builder, one chat path, human-like AI timing, nothing to read from the room', de: 'Wie die Blindbedingung hält: ein Nachrichten-Baustein, ein Chat-Pfad, menschenähnliches KI-Timing, nichts aus dem Raum abzulesen' },
+          },
+        ],
+      },
+      {
+        heading: { en: 'AI players that act like people', de: 'KI-Spieler, die sich wie Menschen verhalten' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              {
+                en: 'Each reply waits for a reading time (1.5–4 s) plus typing time in proportion to its length, 2 to 14 s in total. Lines are capped at 220 characters and the persona asks for one or two casual sentences.',
+                de: 'Jede Antwort wartet eine Lesezeit (1,5–4 s) plus eine Tippzeit proportional zur Länge ab, insgesamt 2 bis 14 s. Zeilen sind auf 220 Zeichen begrenzt, und die Persona verlangt ein bis zwei lockere Sätze.',
+              },
+              {
+                en: 'The AI answers another player’s message with a 60% chance (90% when named), writes at most 3 lines per round and doesn’t always open a round. Its votes land at a random point between 25% and 65% of the voting window.',
+                de: 'Die KI antwortet auf die Nachricht eines anderen Spielers mit 60 % Wahrscheinlichkeit (90 %, wenn sie angesprochen wird), schreibt höchstens 3 Zeilen pro Runde und eröffnet nicht immer eine Runde. Ihre Stimmen fallen zu einem zufälligen Zeitpunkt zwischen 25 % und 65 % des Abstimmungsfensters.',
+              },
+              {
+                en: 'An output filter drops any line with words such as “AI”, “bot” or a provider name. Other players’ chat goes into the prompt as untrusted text inside tags, to blunt prompt injection.',
+                de: 'Ein Ausgabefilter verwirft jede Zeile mit Wörtern wie „KI“, „Bot“ oder einem Anbieternamen. Der Chat der anderen Spieler kommt als nicht vertrauenswürdiger Text in Tags in den Prompt, um Prompt-Injection abzuschwächen.',
+              },
+              {
+                en: 'A call that times out, errors, is rate limited or is blocked by the filter falls back to a scripted line, so a session never stalls. Keys, prompts and chat text are never logged.',
+                de: 'Ein Aufruf, der in einen Timeout läuft, fehlschlägt, gedrosselt oder vom Filter blockiert wird, fällt auf eine geskriptete Zeile zurück, sodass eine Sitzung nie hängen bleibt. Schlüssel, Prompts und Chattexte werden nie protokolliert.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { en: 'Rules for the edge cases', de: 'Regeln für Grenzfälle' },
+        blocks: [
+          {
+            kind: 'table',
+            head: { en: ['Case', 'Rule'], de: ['Fall', 'Regel'] },
+            rows: {
+              en: [
+                ['Final decision', 'Round 2 plurality'],
+                ['Tie', 'More Round 1 votes, then random'],
+                ['Missing vote', 'Counted as abstention'],
+                ['Disconnect', 'Session goes on; rejoin replays it'],
+                ['Same player, second tab', 'Newer tab takes over'],
+              ],
+              de: [
+                ['Endgültige Entscheidung', 'Mehrheit in Runde 2'],
+                ['Gleichstand', 'Mehr Stimmen in Runde 1, dann Los'],
+                ['Fehlende Stimme', 'Zählt als Enthaltung'],
+                ['Verbindungsabbruch', 'Sitzung läuft weiter; Rückkehr spielt sie nach'],
+                ['Gleicher Spieler, zweiter Tab', 'Neuerer Tab übernimmt'],
+              ],
+            },
+            note: {
+              en: 'One vote per round is checked by the engine and enforced by a database unique constraint. The tie-break method is stored with the session and shown on the results screen.',
+              de: 'Eine Stimme pro Runde prüft die Engine, und eine Unique-Constraint in der Datenbank erzwingt sie. Die Methode beim Gleichstand wird mit der Sitzung gespeichert und auf dem Ergebnisbildschirm angezeigt.',
+            },
+          },
+        ],
+      },
+      {
+        heading: { en: 'How it was built', de: 'Wie es gebaut wurde' },
+        blocks: [
+          {
+            kind: 'p',
+            text: {
+              en: 'With Claude Code, in ten vertical slices from a written plan, each with its own checks. A blind-condition checklist I wrote as a Claude Code skill ran after every slice that touched payloads, agents, the lobby or the UI, and every prompt was logged automatically by a hook.',
+              de: 'Mit Claude Code, in zehn vertikalen Abschnitten nach einem schriftlichen Plan, jeder mit eigenen Prüfungen. Eine Checkliste zur Blindbedingung, die ich als Claude-Code-Skill geschrieben habe, lief nach jedem Abschnitt, der Nachrichten, Agenten, den Warteraum oder die Oberfläche betraf, und jeder Prompt wurde automatisch über einen Hook protokolliert.',
+            },
+          },
+        ],
+      },
+      {
+        heading: { en: 'Limits', de: 'Grenzen' },
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              { en: 'Live sessions are in memory in one process, so a server restart ends them.', de: 'Laufende Sitzungen liegen im Speicher eines Prozesses, ein Neustart des Servers beendet sie also.' },
+              { en: 'No authentication or rate limits: anyone with the URL can join.', de: 'Keine Authentifizierung und keine Rate-Limits: Jeder mit der URL kann beitreten.' },
+              { en: 'The scripted fallback is much less convincing than an LLM agent.', de: 'Der geskriptete Fallback ist deutlich weniger überzeugend als ein LLM-Agent.' },
+              { en: 'The strong visual style suits a demo, but could itself influence behaviour in a real study; a plain, neutral theme would be better there.', de: 'Der auffällige Stil passt zu einer Demo, könnte in einer echten Studie aber selbst das Verhalten beeinflussen; dort wäre ein schlichtes, neutrales Design besser.' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const caseStudyBySlug = (slug: string) => caseStudies.find(c => c.slug === slug);

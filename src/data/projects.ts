@@ -165,6 +165,8 @@ export const caseStudySlug: Record<string, string> = {
   'Real-Time AI Voice Agent': 'voice-agent',
   FireChronos: 'firechronos',
   SwapCheck: 'swapcheck',
+  'Human-AI Group Decision': 'human-ai-group-decision',
+  AgentMeter: 'agentmeter',
 };
 
 // German text for the cards. Names, tech chips and code panels stay as they are.

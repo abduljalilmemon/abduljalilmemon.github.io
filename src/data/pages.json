@@ -46,6 +46,28 @@
       }
     },
     {
+      "path": "/work/agentmeter/",
+      "title": {
+        "en": "AgentMeter case study -- Abdul Jalil Memon",
+        "de": "Fallstudie AgentMeter -- Abdul Jalil Memon"
+      },
+      "description": {
+        "en": "How I built AgentMeter, an OpenAI-compatible proxy that gives every AI agent run a budget and refuses an overspending or looping call before it reaches the model, and how its tests prove the budgets hold under parallel load.",
+        "de": "Wie ich AgentMeter gebaut habe: ein OpenAI-kompatibler Proxy, der jedem KI-Agentenlauf ein Budget gibt und einen überziehenden oder sich wiederholenden Aufruf ablehnt, bevor er das Modell erreicht, und wie die Tests zeigen, dass die Budgets unter paralleler Last halten."
+      }
+    },
+    {
+      "path": "/work/human-ai-group-decision/",
+      "title": {
+        "en": "Human-AI Group Decision case study -- Abdul Jalil Memon",
+        "de": "Fallstudie Human-AI Group Decision -- Abdul Jalil Memon"
+      },
+      "description": {
+        "en": "A real-time experiment where humans and AI agents chat and vote together without knowing who is who: how the server keeps the condition blind and makes AI players act like people.",
+        "de": "Ein Echtzeit-Experiment, in dem Menschen und KI-Agenten gemeinsam chatten und abstimmen, ohne zu wissen, wer wer ist: wie der Server die Blindbedingung hält und KI-Spieler sich wie Menschen verhalten lässt."
+      }
+    },
+    {
       "path": "/privacy/",
       "noindex": true,
       "title": {
