@@ -8,7 +8,8 @@ export type Block =
   | { kind: 'p'; text: L }
   | { kind: 'list'; items: L[] }
   | { kind: 'table'; head: L<string[]>; rows: L<string[][]>; note?: L }
-  | { kind: 'img'; src: string; alt: L; caption?: L; size?: [number, number] }; // size: intrinsic CSS px, default 840×540
+  | { kind: 'img'; src: string; alt: L; caption?: L; size?: [number, number] } // size: intrinsic CSS px, default 840×540
+  | { kind: 'video'; src: string; poster: string; label: L; caption?: L }; // 16:9, downloads only on play
 
 export type Section = { heading: L; blocks: Block[] };
 
@@ -502,6 +503,16 @@ export const caseStudies: CaseStudy[] = [
             text: {
               en: 'Nothing watches one run of one agent and stops it when it goes wrong. A monthly account limit is far too coarse: by the time it trips, a single broken run may have spent the month’s money, and every healthy agent stops with it. I wanted a budget per run, checked before each call, that still holds when an agent fires many calls at once through several copies of the proxy.',
               de: 'Nichts überwacht einen einzelnen Lauf eines Agenten und stoppt ihn, wenn er schiefgeht. Ein Monatslimit für das Konto ist viel zu grob: Bis es greift, kann ein einziger fehlerhafter Lauf das Geld des Monats verbraucht haben, und alle gesunden Agenten stehen mit still. Ich wollte ein Budget pro Lauf, das vor jedem Aufruf geprüft wird und auch dann hält, wenn ein Agent viele Aufrufe gleichzeitig über mehrere Kopien des Proxys schickt.',
+            },
+          },
+          {
+            kind: 'video',
+            src: '/work/agentmeter-demo.mp4',
+            poster: '/work/agentmeter-demo-poster.webp',
+            label: { en: 'AgentMeter demo video, 37 seconds', de: 'AgentMeter-Demovideo, 37 Sekunden' },
+            caption: {
+              en: 'A 37-second demo: the same stuck agent overnight, with and without AgentMeter. The dollar amounts are illustrative.',
+              de: 'Eine 37-Sekunden-Demo: derselbe festhängende Agent über Nacht, mit und ohne AgentMeter. Die Dollarbeträge sind nur zur Veranschaulichung.',
             },
           },
         ],

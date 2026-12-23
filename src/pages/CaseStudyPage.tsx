@@ -77,6 +77,14 @@ function BlockView({ b }: { b: Block }) {
           {b.caption ? <figcaption className="mt-3 text-sm font-light text-[#D7E2EA]/55">{t(b.caption)}</figcaption> : null}
         </figure>
       );
+    case 'video':
+      // preload="none": the 1.3 MB file downloads only when someone presses play
+      return (
+        <figure>
+          <video src={b.src} poster={b.poster} aria-label={t(b.label)} controls playsInline preload="none" width={1280} height={720} className="aspect-video h-auto w-full rounded-3xl border border-[#D7E2EA]/15 bg-[#141418]" />
+          {b.caption ? <figcaption className="mt-3 text-sm font-light text-[#D7E2EA]/55">{t(b.caption)}</figcaption> : null}
+        </figure>
+      );
   }
 }
 
