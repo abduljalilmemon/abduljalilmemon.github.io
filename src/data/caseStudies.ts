@@ -8,7 +8,7 @@ export type Block =
   | { kind: 'p'; text: L }
   | { kind: 'list'; items: L[] }
   | { kind: 'table'; head: L<string[]>; rows: L<string[][]>; note?: L }
-  | { kind: 'img'; src: string; alt: L; caption?: L; size?: [number, number] } // size: intrinsic CSS px, default 840×540
+  | { kind: 'img'; src: string; alt: L; caption?: L; size?: [number, number]; maxWidth?: number } // size: intrinsic CSS px, default 840×540; maxWidth: CSS px, for images that would blur if stretched
   | { kind: 'video'; src: string; poster: string; label: L; caption?: L }; // 16:9, downloads only on play
 
 export type Section = { heading: L; blocks: Block[] };
@@ -725,12 +725,12 @@ export const caseStudies: CaseStudy[] = [
     ],
     stats: [
       { value: same('3'), label: { en: 'conditions: 3 humans, 2 + 1 AI, 1 + 2 AI', de: 'Bedingungen: 3 Menschen, 2 + 1 KI, 1 + 2 KI' } },
-      { value: same('1'), label: { en: 'file builds every message sent to a client', de: 'Datei baut jede Nachricht an einen Client' } },
+      { value: same('215'), label: { en: 'automated tests, with blind checks on every payload', de: 'automatisierte Tests, mit Blind-Prüfungen jeder Nachricht' } },
       { value: { en: '2–14 s', de: '2–14 s' }, label: { en: 'human-like delay before an AI reply', de: 'menschenähnliche Verzögerung vor einer KI-Antwort' } },
       { value: { en: '60%', de: '60 %' }, label: { en: 'chance the AI answers a message (90% when named)', de: 'Chance, dass die KI antwortet (90 %, wenn angesprochen)' } },
     ],
     links: [{ label: { en: 'Source on GitHub', de: 'Quellcode auf GitHub' }, href: 'https://github.com/abduljalilmemon/human-ai-group-decision' }],
-    cover: { size: [560, 255], src: '/projects/group-decision-1.webp', alt: { en: 'Three players, two rounds, one vote: who is human, who is AI?', de: 'Drei Spieler, zwei Runden, eine Abstimmung: Wer ist Mensch, wer ist KI?' } },
+    cover: { size: [1440, 800], src: '/work/group-decision-cover.webp', alt: { en: 'A Round 1 discussion: three players chat about who should be the Decision Maker', de: 'Eine Diskussion in Runde 1: Drei Spieler chatten darüber, wer die Entscheidung treffen soll' } },
     sections: [
       {
         heading: { en: 'The problem', de: 'Das Problem' },
@@ -766,8 +766,9 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             kind: 'img',
-            src: '/projects/group-decision-3.webp',
-            size: [426, 315],
+            src: '/work/group-decision-vote.webp',
+            size: [600, 545],
+            maxWidth: 600,
             alt: { en: 'The secret vote screen after a round', de: 'Der Bildschirm für die geheime Abstimmung nach einer Runde' },
             caption: { en: 'Ballots are secret and self-votes are allowed. Round 1 shows only an anonymous tally.', de: 'Stimmen sind geheim, und man darf für sich selbst stimmen. Runde 1 zeigt nur eine anonyme Auszählung.' },
           },
@@ -797,6 +798,7 @@ export const caseStudies: CaseStudy[] = [
             kind: 'img',
             src: '/projects/group-decision-2.webp',
             size: [504, 315],
+            maxWidth: 504,
             alt: { en: 'How the blind condition holds: one payload builder, one chat path, human-like AI timing, nothing to read from the room', de: 'Wie die Blindbedingung hält: ein Nachrichten-Baustein, ein Chat-Pfad, menschenähnliches KI-Timing, nichts aus dem Raum abzulesen' },
           },
         ],
@@ -824,6 +826,17 @@ export const caseStudies: CaseStudy[] = [
                 de: 'Ein Aufruf, der in einen Timeout läuft, fehlschlägt, gedrosselt oder vom Filter blockiert wird, fällt auf eine geskriptete Zeile zurück, sodass eine Sitzung nie hängen bleibt. Schlüssel, Prompts und Chattexte werden nie protokolliert.',
               },
             ],
+          },
+          {
+            kind: 'img',
+            src: '/work/group-decision-chat.webp',
+            size: [600, 705],
+            maxWidth: 600,
+            alt: { en: 'A Round 1 discussion seen by Player A; Player C is the AI agent', de: 'Eine Diskussion in Runde 1 aus Sicht von Player A; Player C ist der KI-Agent' },
+            caption: {
+              en: 'A real session: Player C is Gemini, Players A and B are two browser tabs. Nothing on screen marks which seat is the AI.',
+              de: 'Eine echte Sitzung: Player C ist Gemini, Player A und B sind zwei Browser-Tabs. Nichts auf dem Bildschirm zeigt, welcher Platz die KI ist.',
+            },
           },
         ],
       },
@@ -853,6 +866,14 @@ export const caseStudies: CaseStudy[] = [
               en: 'One vote per round is checked by the engine and enforced by a database unique constraint. The tie-break method is stored with the session and shown on the results screen.',
               de: 'Eine Stimme pro Runde prüft die Engine, und eine Unique-Constraint in der Datenbank erzwingt sie. Die Methode beim Gleichstand wird mit der Sitzung gespeichert und auf dem Ergebnisbildschirm angezeigt.',
             },
+          },
+          {
+            kind: 'img',
+            src: '/work/group-decision-result.webp',
+            size: [560, 714],
+            maxWidth: 560,
+            alt: { en: 'The final screen: Player B is the Decision Maker, with the vote tallies of both rounds', de: 'Der Endbildschirm: Player B trifft die Entscheidung, mit den Stimmen beider Runden' },
+            caption: { en: 'The final screen names the Decision Maker and shows the tallies of both rounds.', de: 'Der Endbildschirm nennt, wer die Entscheidung trifft, und zeigt die Stimmen beider Runden.' },
           },
         ],
       },

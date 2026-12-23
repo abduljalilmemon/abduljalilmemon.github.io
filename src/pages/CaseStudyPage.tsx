@@ -72,7 +72,7 @@ function BlockView({ b }: { b: Block }) {
     }
     case 'img':
       return (
-        <figure>
+        <figure className={b.maxWidth ? 'mx-auto w-full' : undefined} style={b.maxWidth ? { maxWidth: b.maxWidth } : undefined}>
           <img src={b.src} alt={t(b.alt)} loading="lazy" decoding="async" width={b.size?.[0] ?? 840} height={b.size?.[1] ?? 540} className="h-auto w-full rounded-3xl border border-[#D7E2EA]/15 bg-[#141418]" />
           {b.caption ? <figcaption className="mt-3 text-sm font-light text-[#D7E2EA]/55">{t(b.caption)}</figcaption> : null}
         </figure>
