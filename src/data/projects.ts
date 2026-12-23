@@ -21,6 +21,8 @@ export type Project = {
   tech: string[];
   actions: Action[];
   panels: { col1a: Panel; col1b: Panel; col2: Panel };
+  // a 16:9 video shown in place of the three panels (which stay as the fallback if it's removed)
+  video?: { src: string; poster: string; label: string };
 };
 
 export const projects: Project[] = [
@@ -136,6 +138,7 @@ export const projects: Project[] = [
       'A budget circuit breaker for AI agents. An OpenAI-compatible proxy gives every agent run a budget and refuses a call before it reaches the model when the run would overspend or is stuck in a loop.',
     tech: ['FastAPI', 'Redis', 'Prometheus', 'OpenAI-compatible', 'Webhooks', 'Docker', 'Python'],
     actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/agentmeter', icon: 'github' }],
+    video: { src: '/work/agentmeter-demo.mp4', poster: '/work/agentmeter-demo-poster.webp', label: 'AgentMeter demo video, 37 seconds' },
     panels: {
       col1a: { image: 'agentmeter-1.webp', alt: 'AgentMeter run report: breaker open, loop detected', fallback: { kind: 'stat', value: '429', caption: 'refused before the model is called, so it costs nothing' } },
       col1b: { image: 'agentmeter-2.webp', alt: 'Prometheus showing AgentMeter spend and breaker trips', fallback: { kind: 'stack' } },
@@ -171,7 +174,7 @@ export const caseStudySlug: Record<string, string> = {
 
 // German text for the cards. Names, tech chips and code panels stay as they are.
 type PanelKey = 'col1a' | 'col1b' | 'col2';
-export type ProjectDe = { category: string; summary: string; panels: Partial<Record<PanelKey, { alt: string; value?: string; caption?: string }>> };
+export type ProjectDe = { category: string; summary: string; panels: Partial<Record<PanelKey, { alt: string; value?: string; caption?: string }>>; videoLabel?: string };
 
 export const statusDe: Record<Project['status'], string> = { Running: 'Läuft', Shipped: 'Veröffentlicht', Building: 'In Arbeit' };
 export const actionDe: Record<string, string> = { Source: 'Quellcode', 'Live Demo': 'Live-Demo', 'In progress': 'In Arbeit' };
@@ -221,5 +224,6 @@ export const projectsDe: Record<string, ProjectDe> = {
       col1b: { alt: 'Prometheus zeigt Ausgaben und ausgelöste Schutzschalter von AgentMeter' },
       col2: { alt: 'AgentMeter-Laufbudget, Aufrufstatistik und Verlauf des Schutzschalters' },
     },
+    videoLabel: 'AgentMeter-Demovideo, 37 Sekunden',
   },
 };

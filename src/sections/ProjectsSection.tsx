@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { BookOpen, ExternalLink, Github } from 'lucide-react';
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
 import { actionDe, caseStudySlug, projects, projectsDe, statusDe, type Panel as PanelData, type Project } from '../data/projects';
@@ -86,6 +86,35 @@ function Panel({ panel, tech, height }: { panel: PanelData; tech: string[]; heig
 
 const TOP_H = 'clamp(130px, 16vw, 230px)';
 const BOTTOM_H = 'clamp(160px, 22vw, 340px)';
+const PANELS_H = `calc(${TOP_H} + ${BOTTOM_H} + 1rem)`;
+
+// One 16:9 panel no taller than the three-panel grid. The file loads only on play, and the poster
+// only once the card is near the screen, so neither slows the top of the page.
+function VideoPanel({ video, label }: { video: NonNullable<Project['video']>; label: string }) {
+  const [near, setNear] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: '600px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className="mx-auto aspect-video w-full overflow-hidden rounded-[24px] border border-[#D7E2EA]/10 bg-[#0B0F1A] sm:rounded-[32px]"
+      style={{ maxWidth: `calc(${PANELS_H} * 16 / 9)` }}
+    >
+      <video src={video.src} poster={near ? video.poster : undefined} aria-label={label} controls playsInline preload="none" className="h-full w-full object-cover" />
+    </div>
+  );
+}
 
 function Card({ p, index, total, progress }: { p: Project; index: number; total: number; progress: MotionValue<number> }) {
   const targetScale = 1 - (total - 1 - index) * 0.03;
@@ -141,14 +170,18 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
           </div>
         </div>
 
-        {/* below 640px only the tall panel shows, so cards stay within a phone screen */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_3fr] sm:gap-4">
-          <div className="hidden flex-col gap-3 sm:flex sm:gap-4">
-            <Panel panel={panel('col1a')} tech={p.tech} height={TOP_H} />
-            <Panel panel={panel('col1b')} tech={p.tech} height={BOTTOM_H} />
+        {p.video ? (
+          <VideoPanel video={p.video} label={de?.videoLabel ?? p.video.label} />
+        ) : (
+          /* below 640px only the tall panel shows, so cards stay within a phone screen */
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_3fr] sm:gap-4">
+            <div className="hidden flex-col gap-3 sm:flex sm:gap-4">
+              <Panel panel={panel('col1a')} tech={p.tech} height={TOP_H} />
+              <Panel panel={panel('col1b')} tech={p.tech} height={BOTTOM_H} />
+            </div>
+            <Panel panel={panel('col2')} tech={p.tech} height={PANELS_H} />
           </div>
-          <Panel panel={panel('col2')} tech={p.tech} height={`calc(${TOP_H} + ${BOTTOM_H} + 1rem)`} />
-        </div>
+        )}
       </motion.article>
     </div>
   );
