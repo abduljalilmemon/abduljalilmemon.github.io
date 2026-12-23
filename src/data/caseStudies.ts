@@ -477,18 +477,21 @@ export const caseStudies: CaseStudy[] = [
       de: 'Ein KI-Agent ruft ein Modell in einer Schleife immer wieder auf. Wenn ein Werkzeug ständig fehlschlägt oder ein Retry nie aufhört, kann er die ganze Nacht weiterrufen, und Anbieter bieten nur ein grobes Monatslimit für das ganze Konto. AgentMeter ist ein OpenAI-kompatibler Proxy, der jedem Agentenlauf ein eigenes Budget gibt und den Aufruf ablehnt, der es überziehen würde oder von einem Agenten in einer Schleife kommt, bevor dieser Aufruf das Modell erreicht.',
     },
     facts: [
-      { label: { en: 'Role', de: 'Rolle' }, value: { en: 'Design, code, tests and docs', de: 'Konzept, Code, Tests und Doku' } },
+      { label: { en: 'Role', de: 'Rolle' }, value: { en: 'Sole developer: design, code, tests, CI/CD and docs', de: 'Alleinentwickler: Konzept, Code, Tests, CI/CD und Doku' } },
       { label: { en: 'Stack', de: 'Stack' }, value: same('Python, FastAPI, Redis + Lua, tiktoken, Prometheus, Docker, LangGraph') },
-      { label: { en: 'Quality', de: 'Qualität' }, value: { en: 'Tested against a fake model, no real API calls; CI runs the multi-replica tests', de: 'Gegen ein Fake-Modell getestet, ohne echte API-Aufrufe; CI führt die Tests mit mehreren Replikas aus' } },
-      { label: { en: 'Status', de: 'Status' }, value: { en: 'Milestones M0–M6 done · speed benchmark not measured yet', de: 'Meilensteine M0–M6 fertig · Geschwindigkeits-Benchmark noch nicht gemessen' } },
+      { label: { en: 'Quality', de: 'Qualität' }, value: { en: '870 automated tests in CI, run against a mock model server; not yet tried with a real paid provider', de: '870 automatisierte Tests in der CI, gegen einen Mock-Modellserver; noch nicht mit einem echten, bezahlten Anbieter erprobt' } },
+      { label: { en: 'Status', de: 'Status' }, value: { en: 'v0.1.0 released Dec 22, 2026 · MIT licence · speed benchmark not run yet', de: 'v0.1.0 veröffentlicht am 22.12.2026 · MIT-Lizenz · Geschwindigkeits-Benchmark noch nicht gelaufen' } },
     ],
     stats: [
       { value: same('10 / 100'), label: { en: 'parallel calls let through when the budget fits 10', de: 'parallele Aufrufe durchgelassen, wenn das Budget für 10 reicht' } },
-      { value: same('3'), label: { en: 'nested budgets: run, agent per day, team per month', de: 'verschachtelte Budgets: Lauf, Agent pro Tag, Team pro Monat' } },
-      { value: same('50 / 75 / 90%'), label: { en: 'one-time budget alerts to Slack or a webhook', de: 'einmalige Budget-Warnungen an Slack oder einen Webhook' } },
+      { value: same('4'), label: { en: 'budget levels: run, agent per day, team per month and a global daily ceiling', de: 'Budgetebenen: Lauf, Agent pro Tag, Team pro Monat und eine globale Tagesgrenze' } },
+      { value: same('50 / 75 / 90%'), label: { en: 'one-time budget alerts to a signed webhook', de: 'einmalige Budget-Warnungen an einen signierten Webhook' } },
       { value: { en: '1 line', de: '1 Zeile' }, label: { en: 'to change in the agent: the base URL', de: 'im Agenten zu ändern: die Base-URL' } },
     ],
-    links: [{ label: { en: 'Source on GitHub', de: 'Quellcode auf GitHub' }, href: 'https://github.com/abduljalilmemon/agentmeter' }],
+    links: [
+      { label: { en: 'Source on GitHub', de: 'Quellcode auf GitHub' }, href: 'https://github.com/abduljalilmemon/agentmeter' },
+      { label: { en: 'Release v0.1.0', de: 'Release v0.1.0' }, href: 'https://github.com/abduljalilmemon/agentmeter/releases/tag/v0.1.0' },
+    ],
     cover: { size: [1144, 520], src: '/projects/agentmeter-1.webp', alt: { en: 'AgentMeter run report: breaker open after a loop was detected', de: 'AgentMeter-Laufbericht: Schutzschalter offen, nachdem eine Schleife erkannt wurde' } },
     sections: [
       {
@@ -647,14 +650,32 @@ export const caseStudies: CaseStudy[] = [
                 de: 'Admin-Tokens pro Person, mit Nur-Lese-Rechten, Rotation und Ablaufdatum.',
               },
               {
-                en: 'One message each when a budget passes 50%, 75% and 90%, and when a run is stopped; Prometheus metrics for spend per agent, stops and timing.',
-                de: 'Je eine Nachricht, wenn ein Budget 50 %, 75 % und 90 % überschreitet und wenn ein Lauf gestoppt wird; Prometheus-Metriken für Ausgaben pro Agent, Stopps und Zeiten.',
+                en: 'One message each when a budget passes 50%, 75% and 90%, and when a run is stopped, sent to a signed webhook by a separate worker with retries and a dead-letter queue. Prometheus metrics cover spend per agent, stops and timing.',
+                de: 'Je eine Nachricht, wenn ein Budget 50 %, 75 % und 90 % überschreitet und wenn ein Lauf gestoppt wird, zugestellt an einen signierten Webhook durch einen eigenen Worker mit Wiederholungen und Dead-Letter-Queue. Prometheus-Metriken erfassen Ausgaben pro Agent, Stopps und Zeiten.',
               },
               {
                 en: 'A small LangGraph demo agent with a tool that always fails: AgentMeter answers the first three calls and refuses the fourth with reason “loop”.',
                 de: 'Ein kleiner LangGraph-Demo-Agent mit einem Werkzeug, das immer fehlschlägt: AgentMeter beantwortet die ersten drei Aufrufe und lehnt den vierten mit dem Grund „loop“ ab.',
               },
+              {
+                en: 'A price list for 31 OpenAI and Gemini models, including cached-input prices and image token estimates.',
+                de: 'Eine Preisliste für 31 Modelle von OpenAI und Gemini, einschließlich Preisen für gecachte Eingaben und Schätzungen für Bild-Tokens.',
+              },
+              {
+                en: 'Ships as a Docker image (docker pull ghcr.io/abduljalilmemon/agentmeter:0.1.0) with Docker Compose, health checks and an HTTPS guide using Caddy. Every push runs CI, and a tagged release builds the image and publishes the GitHub release.',
+                de: 'Wird als Docker-Image ausgeliefert (docker pull ghcr.io/abduljalilmemon/agentmeter:0.1.0), mit Docker Compose, Health-Checks und einer HTTPS-Anleitung mit Caddy. Jeder Push startet die CI, und ein getaggtes Release baut das Image und veröffentlicht das GitHub-Release.',
+              },
             ],
+          },
+          {
+            kind: 'img',
+            src: '/work/agentmeter-admin.webp',
+            size: [840, 836],
+            alt: { en: 'AgentMeter admin console with demo data: agent and team budgets, recent runs and their breakers', de: 'AgentMeter-Admin-Konsole mit Demodaten: Budgets von Agenten und Teams, letzte Läufe und ihre Schutzschalter' },
+            caption: {
+              en: 'The admin console, with demo data: daily agent budgets, monthly team budgets, money still on hold, and runs stopped by a loop or the step cap.',
+              de: 'Die Admin-Konsole mit Demodaten: tägliche Agenten-Budgets, monatliche Team-Budgets, noch reserviertes Geld und Läufe, die eine Schleife oder die Schrittgrenze gestoppt hat.',
+            },
           },
         ],
       },
@@ -665,7 +686,8 @@ export const caseStudies: CaseStudy[] = [
             kind: 'list',
             items: [
               { en: 'The overhead benchmark is written but not run yet, so no speed numbers are published.', de: 'Der Overhead-Benchmark ist geschrieben, aber noch nicht gelaufen, daher gibt es noch keine Geschwindigkeitszahlen.' },
-              { en: 'Only chat completions go through it, with or without streaming.', de: 'Nur Chat-Completions laufen hindurch, mit oder ohne Streaming.' },
+              { en: 'Tested only against a mock model server so far, not yet with a real paid provider.', de: 'Bisher nur gegen einen Mock-Modellserver getestet, noch nicht mit einem echten, bezahlten Anbieter.' },
+              { en: 'Only OpenAI-compatible chat completions go through it, with or without streaming. There is no native Anthropic Messages API or OpenAI Responses API support yet.', de: 'Nur OpenAI-kompatible Chat-Completions laufen hindurch, mit oder ohne Streaming. Die Anthropic Messages API und die OpenAI Responses API werden noch nicht direkt unterstützt.' },
               { en: 'A loop that only changes a small counter (“attempt 3”, “attempt 4”) isn’t detected, so normal paging doesn’t look like a loop; the 50-call cap stops it instead.', de: 'Eine Schleife, die nur einen kleinen Zähler ändert („Versuch 3“, „Versuch 4“), wird nicht erkannt, damit normales Blättern nicht wie eine Schleife aussieht; die Grenze von 50 Aufrufen stoppt sie stattdessen.' },
               { en: 'Alerts are delivered at least once, so a worker killed at the wrong moment can post one twice.', de: 'Warnungen werden mindestens einmal zugestellt, ein im falschen Moment beendeter Worker kann eine also doppelt senden.' },
             ],

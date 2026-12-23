@@ -134,7 +134,7 @@ export const projects: Project[] = [
     status: 'Shipped',
     summary:
       'A budget circuit breaker for AI agents. An OpenAI-compatible proxy gives every agent run a budget and refuses a call before it reaches the model when the run would overspend or is stuck in a loop.',
-    tech: ['FastAPI', 'Redis', 'Prometheus', 'OpenAI-compatible', 'Webhooks', 'Python'],
+    tech: ['FastAPI', 'Redis', 'Prometheus', 'OpenAI-compatible', 'Webhooks', 'Docker', 'Python'],
     actions: [{ label: 'Source', href: 'https://github.com/abduljalilmemon/agentmeter', icon: 'github' }],
     panels: {
       col1a: { image: 'agentmeter-1.webp', alt: 'AgentMeter run report: breaker open, loop detected', fallback: { kind: 'stat', value: '429', caption: 'refused before the model is called, so it costs nothing' } },
